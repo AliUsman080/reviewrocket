@@ -1,0 +1,19 @@
+services:
+  reviewrocket:
+    build: .
+    container_name: reviewrocket-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - JWT_SECRET=reviewrocket-super-secret-jwt-key-2026-secure!
+      - JWT_EXPIRES_IN=7d
+      - DATABASE_PATH=/app/data/reviewrocket.db
+      - APP_URL=http://localhost:5000
+    volumes:
+      - reviewrocket-data:/app/data
+
+volumes:
+  reviewrocket-data:
