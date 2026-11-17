@@ -1,5 +1,6 @@
 /**
  * ReviewRocket Business Dashboard & Admin Workstation Client Application
+ * Full-Featured Multi-Tenant Management & Live Telemetry Engine
  */
 
 let currentTab = 'overview';
@@ -26,22 +27,33 @@ function initAuthCheck() {
 }
 
 function showAuthLayout() {
-  document.getElementById('authContainer').classList.remove('hidden');
-  document.getElementById('appContainer').classList.add('hidden');
+  document.getElementById('authContainer')?.classList.remove('hidden');
+  document.getElementById('appContainer')?.classList.add('hidden');
+  if (window.lucide) window.lucide.createIcons();
 }
 
 function showAppLayout() {
-  document.getElementById('authContainer').classList.add('hidden');
-  document.getElementById('appContainer').classList.remove('hidden');
+  document.getElementById('authContainer')?.classList.add('hidden');
+  document.getElementById('appContainer')?.classList.remove('hidden');
 
   document.getElementById('userDisplayName').textContent = activeUser.name;
-  document.getElementById('businessDisplayName').textContent = activeUser.businessName || 'Business Portal';
+  document.getElementById('businessDisplayName').textContent = activeUser.businessName || 'Platform Portal';
   document.getElementById('userRoleBadge').textContent = activeUser.role;
 
+  const funnelLink = document.getElementById('sidebarPublicFunnelLink');
+  if (funnelLink) {
+    if (activeUser.businessSlug) {
+      funnelLink.href = `/review.html?slug=${activeUser.businessSlug}`;
+      funnelLink.classList.remove('hidden');
+    } else {
+      funnelLink.classList.add('hidden');
+    }
+  }
+
   if (activeUser.role === 'ADMIN') {
-    document.getElementById('adminTabBtn').classList.remove('hidden');
+    document.getElementById('adminTabBtn')?.classList.remove('hidden');
   } else {
-    document.getElementById('adminTabBtn').classList.add('hidden');
+    document.getElementById('adminTabBtn')?.classList.add('hidden');
   }
 
   switchTab('overview');
@@ -52,14 +64,14 @@ function switchTab(tabId) {
 
   // Update nav buttons
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-semibold');
-    btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+    btn.classList.remove('bg-blue-700', 'text-white', 'font-bold');
+    btn.classList.add('text-slate-300', 'hover:bg-slate-800');
   });
 
   const activeBtn = document.getElementById(`nav-${tabId}`);
   if (activeBtn) {
-    activeBtn.classList.add('bg-indigo-50', 'text-indigo-700', 'font-semibold');
-    activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+    activeBtn.classList.add('bg-blue-700', 'text-white', 'font-bold');
+    activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
   }
 
   // Update view panels
@@ -107,12 +119,12 @@ function setupEventListeners() {
 
   // Signup Toggle
   document.getElementById('toggleSignupBtn')?.addEventListener('click', () => {
-    document.getElementById('loginCard').classList.toggle('hidden');
-    document.getElementById('signupCard').classList.toggle('hidden');
+    document.getElementById('loginCard').classList.add('hidden');
+    document.getElementById('signupCard').classList.remove('hidden');
   });
   document.getElementById('toggleLoginBtn')?.addEventListener('click', () => {
-    document.getElementById('loginCard').classList.toggle('hidden');
-    document.getElementById('signupCard').classList.toggle('hidden');
+    document.getElementById('signupCard').classList.add('hidden');
+    document.getElementById('loginCard').classList.remove('hidden');
   });
 
   // Signup Form
@@ -200,10 +212,10 @@ async function loadDashboardData() {
     const npsEl = document.getElementById('statNpsScore');
     if (npsEl) {
       npsEl.textContent = m.nps.npsScore > 0 ? `+${m.nps.npsScore}` : `${m.nps.npsScore}`;
-      npsEl.className = m.nps.npsScore >= 50 ? 'text-emerald-600 font-bold' : (m.nps.npsScore >= 0 ? 'text-indigo-600 font-bold' : 'text-rose-600 font-bold');
+      npsEl.className = m.nps.npsScore >= 50 ? 'text-amber-400 font-black text-4xl' : (m.nps.npsScore >= 0 ? 'text-white font-black text-4xl' : 'text-rose-400 font-black text-4xl');
     }
     document.getElementById('statNpsBreakdown').textContent = `${m.nps.promoterPercentage}% Promoters · ${m.nps.detractorPercentage}% Detractors`;
-    document.getElementById('statSeoBoost').textContent = `${m.estimatedSeoScoreBoost} pts`;
+    document.getElementById('statSeoBoost').textContent = `+${m.estimatedSeoScoreBoost} pts`;
 
     // Render Charts
     renderTelemetryCharts(m);
@@ -220,7 +232,7 @@ function renderRecentActivity(events) {
   if (!container) return;
 
   if (events.length === 0) {
-    container.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">No recent telemetry events recorded</p>`;
+    container.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center font-medium">No recent telemetry events recorded</p>`;
     return;
   }
 
@@ -231,33 +243,33 @@ function renderRecentActivity(events) {
 
     if (e.event_type === 'GOOGLE_REDIRECT') {
       icon = 'star';
-      color = 'text-emerald-600 bg-emerald-50';
+      color = 'text-amber-600 bg-amber-50 border border-amber-200';
       label = '5★ Google Review Boosted!';
     } else if (e.event_type === 'INTERNAL_FEEDBACK_SUBMITTED') {
       icon = 'shield-alert';
-      color = 'text-rose-600 bg-rose-50';
+      color = 'text-rose-600 bg-rose-50 border border-rose-200';
       label = 'Friction Intercepted (Private)';
     } else if (e.event_type === 'INVITE_SENT') {
       icon = 'send';
-      color = 'text-indigo-600 bg-indigo-50';
+      color = 'text-blue-600 bg-blue-50 border border-blue-200';
       label = 'Review Request Dispatched';
     } else if (e.event_type === 'LINK_CLICKED') {
       icon = 'mouse-pointer-click';
-      color = 'text-amber-600 bg-amber-50';
+      color = 'text-indigo-600 bg-indigo-50 border border-indigo-200';
       label = 'Customer Opened Invite Link';
     }
 
     const timeAgo = formatTimeAgo(new Date(e.created_at));
 
     return `
-      <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+      <div class="flex items-center justify-between py-3 border-b border-slate-100 last:border-0 hover:bg-slate-50/50 px-2 rounded-xl transition">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg ${color} flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl ${color} flex items-center justify-center shrink-0">
             <i data-lucide="${icon}" class="w-4 h-4"></i>
           </div>
           <div>
-            <p class="text-xs font-semibold text-slate-800">${label}</p>
-            <p class="text-[11px] text-slate-400">${timeAgo}</p>
+            <p class="text-xs font-bold text-slate-800">${label}</p>
+            <p class="text-[11px] text-slate-400 font-medium">${timeAgo}</p>
           </div>
         </div>
       </div>
@@ -280,32 +292,32 @@ async function loadCustomers() {
     if (!tbody) return;
 
     if (res.customers.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400 text-sm">No customers found. Send your first review invite!</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400 text-xs font-medium">No customers found. Send your first review invite!</td></tr>`;
       return;
     }
 
     tbody.innerHTML = res.customers.map(c => {
-      let statusBadge = '<span class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 font-medium">Pending</span>';
-      if (c.status === 'SENT') statusBadge = '<span class="px-2 py-0.5 text-xs rounded-full bg-blue-50 text-blue-700 font-medium">Sent</span>';
-      if (c.status === 'OPENED') statusBadge = '<span class="px-2 py-0.5 text-xs rounded-full bg-amber-50 text-amber-700 font-medium">Opened</span>';
-      if (c.status === 'COMPLETED') statusBadge = '<span class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 font-medium">Completed</span>';
+      let statusBadge = '<span class="px-2.5 py-0.5 text-[10px] rounded-full bg-slate-100 text-slate-600 font-bold">Pending</span>';
+      if (c.status === 'SENT') statusBadge = '<span class="px-2.5 py-0.5 text-[10px] rounded-full bg-blue-50 text-blue-700 font-bold border border-blue-200">Sent</span>';
+      if (c.status === 'OPENED') statusBadge = '<span class="px-2.5 py-0.5 text-[10px] rounded-full bg-amber-50 text-amber-700 font-bold border border-amber-200">Opened</span>';
+      if (c.status === 'COMPLETED') statusBadge = '<span class="px-2.5 py-0.5 text-[10px] rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">Completed</span>';
 
       return `
         <tr class="border-b border-slate-100 hover:bg-slate-50 text-xs text-slate-700 transition">
-          <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(c.name)}</td>
-          <td class="py-3 px-4">${escapeHtml(c.phone || c.email || '-')}</td>
-          <td class="py-3 px-4 font-medium text-slate-800">${escapeHtml(c.service_rendered || 'General')}</td>
-          <td class="py-3 px-4">${statusBadge}</td>
-          <td class="py-3 px-4">
-            <a href="${c.inviteUrl}" target="_blank" class="text-indigo-600 hover:text-indigo-800 underline font-mono text-[11px] flex items-center gap-1">
-              Link <i data-lucide="external-link" class="w-3 h-3"></i>
+          <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHtml(c.name)}</td>
+          <td class="py-3.5 px-4 text-slate-500">${escapeHtml(c.phone || c.email || '-')}</td>
+          <td class="py-3.5 px-4 font-medium text-slate-800">${escapeHtml(c.service_rendered || 'General')}</td>
+          <td class="py-3.5 px-4">${statusBadge}</td>
+          <td class="py-3.5 px-4">
+            <a href="${c.inviteUrl}" target="_blank" class="text-blue-700 hover:text-blue-900 underline font-mono text-[11px] flex items-center gap-1 font-bold">
+              Review Link <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
           </td>
-          <td class="py-3 px-4 text-right">
-            <button onclick="resendCustomerInvite(${c.id})" title="Resend Invite" class="p-1 hover:text-indigo-600 text-slate-400 transition">
+          <td class="py-3.5 px-4 text-right">
+            <button onclick="resendCustomerInvite(${c.id})" title="Resend Invite" class="p-1.5 hover:text-blue-700 hover:bg-blue-50 rounded-lg text-slate-400 transition">
               <i data-lucide="refresh-cw" class="w-4 h-4 inline"></i>
             </button>
-            <button onclick="deleteCustomer(${c.id})" title="Delete" class="p-1 hover:text-rose-600 text-slate-400 ml-2 transition">
+            <button onclick="deleteCustomer(${c.id})" title="Delete" class="p-1.5 hover:text-rose-600 hover:bg-rose-50 rounded-lg text-slate-400 ml-1 transition">
               <i data-lucide="trash-2" class="w-4 h-4 inline"></i>
             </button>
           </td>
@@ -394,66 +406,66 @@ async function loadReviews() {
     if (!container) return;
 
     if (res.reviews.length === 0) {
-      container.innerHTML = `<div class="p-12 text-center text-slate-400">No reviews found matching filter.</div>`;
+      container.innerHTML = `<div class="p-12 text-center text-slate-400 font-medium">No reviews found matching this filter.</div>`;
       return;
     }
 
     container.innerHTML = res.reviews.map(r => {
       const isGoogle = r.routed_to === 'GOOGLE_MAPS';
       const badge = isGoogle
-        ? `<span class="px-2.5 py-1 text-xs rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 flex items-center gap-1">
-             <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Boosted to Google Maps
+        ? `<span class="px-3 py-1 text-xs rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-200 flex items-center gap-1.5 shadow-sm">
+             <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Boosted to Google Maps
            </span>`
-        : `<span class="px-2.5 py-1 text-xs rounded-full bg-rose-50 text-rose-700 font-semibold border border-rose-200 flex items-center gap-1">
-             <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Shielded Friction Intercept
+        : `<span class="px-3 py-1 text-xs rounded-full bg-rose-50 text-rose-800 font-bold border border-rose-200 flex items-center gap-1.5 shadow-sm">
+             <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-600"></i> Shielded Friction Intercept
            </span>`;
 
       const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
-      const tagsHtml = (r.tags || []).map(t => `<span class="px-2 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600 font-medium uppercase">#${t}</span>`).join(' ');
+      const tagsHtml = (r.tags || []).map(t => `<span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 text-slate-600 font-bold uppercase tracking-wider">#${t}</span>`).join(' ');
 
       return `
-        <div class="bg-white border border-slate-200 rounded-xl p-5 mb-4 shadow-sm transition-card">
-          <div class="flex items-start justify-between">
+        <div class="theme-card p-6 mb-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-3">
-                <span class="text-amber-500 font-bold text-lg">${stars}</span>
-                <span class="text-xs font-bold text-slate-800">${escapeHtml(r.customer_name || 'Anonymous Customer')}</span>
-                <span class="text-[11px] text-slate-400">(${escapeHtml(r.service_rendered || 'Service')})</span>
+                <span class="text-amber-500 font-black text-xl tracking-wide">${stars}</span>
+                <span class="text-sm font-extrabold text-slate-900 font-heading">${escapeHtml(r.customer_name || 'Anonymous Customer')}</span>
+                <span class="text-xs text-slate-400 font-medium">(${escapeHtml(r.service_rendered || 'Service')})</span>
               </div>
-              <div class="mt-2 text-xs text-slate-600 italic">
+              <div class="mt-2.5 text-xs text-slate-700 italic leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
                 "${escapeHtml(r.customer_feedback_text || 'No comment text provided')}"
               </div>
-              ${tagsHtml ? `<div class="mt-3 flex gap-1.5">${tagsHtml}</div>` : ''}
+              ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
             </div>
             <div>${badge}</div>
           </div>
 
           <!-- Internal Resolution Panel for Unhappy Customers -->
           ${!isGoogle ? `
-            <div class="mt-4 pt-4 border-t border-slate-100 bg-slate-50 -mx-5 -mb-5 p-4 rounded-b-xl flex flex-wrap items-center justify-between gap-3">
+            <div class="mt-4 pt-4 border-t border-slate-100 bg-rose-50/40 -mx-6 -mb-6 p-4 rounded-b-2xl flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-slate-600">Ticket Status:</span>
-                <select id="statusSelect-${r.id}" onchange="updateTicketStatus(${r.id})" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1 bg-white font-medium">
+                <span class="text-xs font-bold text-slate-700">Ticket Status:</span>
+                <select id="statusSelect-${r.id}" onchange="updateTicketStatus(${r.id})" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white font-bold text-slate-800">
                   <option value="OPEN" ${r.resolution_status === 'OPEN' ? 'selected' : ''}>⚠️ OPEN (Needs Attention)</option>
                   <option value="IN_PROGRESS" ${r.resolution_status === 'IN_PROGRESS' ? 'selected' : ''}>⏳ IN PROGRESS (Contacted)</option>
                   <option value="RESOLVED" ${r.resolution_status === 'RESOLVED' ? 'selected' : ''}>✅ RESOLVED (Satisfied)</option>
                 </select>
               </div>
               <div class="flex items-center gap-2">
-                <button onclick="requestAiReply(${r.id})" class="text-xs bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Gemini AI Draft Reply
+                <button onclick="requestAiReply(${r.id})" class="text-xs bg-blue-50 text-blue-800 hover:bg-blue-100 border border-blue-200 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-600"></i> Gemini AI Draft Reply
                 </button>
               </div>
             </div>
-            <div id="aiReplyBox-${r.id}" class="hidden mt-3 p-3 bg-indigo-50/50 border border-indigo-100 rounded-lg text-xs text-slate-700"></div>
+            <div id="aiReplyBox-${r.id}" class="hidden mt-4 p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl text-xs text-slate-800"></div>
           ` : `
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Date: ${new Date(r.created_at).toLocaleDateString()}</span>
-              <button onclick="requestAiReply(${r.id})" class="text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Thank You Reply
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-medium">Logged: ${new Date(r.created_at).toLocaleDateString()}</span>
+              <button onclick="requestAiReply(${r.id})" class="text-blue-700 hover:text-blue-900 font-bold flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> AI Appreciation Reply
               </button>
             </div>
-            <div id="aiReplyBox-${r.id}" class="hidden mt-3 p-3 bg-indigo-50/50 border border-indigo-100 rounded-lg text-xs text-slate-700"></div>
+            <div id="aiReplyBox-${r.id}" class="hidden mt-3 p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl text-xs text-slate-800"></div>
           `}
         </div>
       `;
@@ -468,7 +480,7 @@ async function loadReviews() {
 window.updateTicketStatus = async function(id) {
   try {
     const status = document.getElementById(`statusSelect-${id}`).value;
-    const res = await API.updateResolutionStatus(id, status, 'Status updated via dashboard');
+    const res = await API.updateResolutionStatus(id, status, 'Status updated via ReviewRocket workstation');
     showToast(res.message, 'success');
   } catch (err) {
     showToast(err.message, 'error');
@@ -480,23 +492,25 @@ window.requestAiReply = async function(id) {
   if (!box) return;
 
   box.classList.remove('hidden');
-  box.innerHTML = `<span class="text-indigo-600 animate-pulse">✨ Gemini AI is generating a tailored merchant reply...</span>`;
+  box.innerHTML = `<span class="text-blue-700 font-bold flex items-center gap-2"><i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Gemini AI is generating a tailored merchant reply...</span>`;
+  if (window.lucide) window.lucide.createIcons();
 
   try {
     const res = await API.generateAiReply(id);
     box.innerHTML = `
-      <div class="flex items-start justify-between gap-2">
+      <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="font-bold text-indigo-900 block mb-1">🤖 Suggested Response:</span>
-          <p class="text-slate-800 italic">"${escapeHtml(res.suggestedReply)}"</p>
+          <span class="font-extrabold text-blue-950 block mb-1 font-heading">🤖 Suggested Merchant Response:</span>
+          <p class="text-slate-800 italic font-medium leading-relaxed">"${escapeHtml(res.suggestedReply)}"</p>
         </div>
-        <button onclick="copyToClipboard('${escapeJs(res.suggestedReply)}')" class="shrink-0 text-xs px-2.5 py-1 bg-white border border-indigo-200 text-indigo-700 rounded-md font-medium hover:bg-indigo-50">
+        <button onclick="copyToClipboard('${escapeJs(res.suggestedReply)}')" class="shrink-0 text-xs px-3 py-1.5 bg-white border border-blue-200 text-blue-800 rounded-lg font-bold hover:bg-blue-50 shadow-sm transition">
           Copy
         </button>
       </div>
     `;
+    if (window.lucide) window.lucide.createIcons();
   } catch (err) {
-    box.innerHTML = `<span class="text-rose-600">Failed to generate AI reply: ${err.message}</span>`;
+    box.innerHTML = `<span class="text-rose-600 font-bold">Failed to generate AI reply: ${err.message}</span>`;
   }
 };
 
@@ -522,7 +536,6 @@ async function loadSettings() {
 
     // QR Code
     const qrRes = await API.getBusinessQrCode();
-    document.getElementById('qrCodeImg').src = qrRes.qrDataUrl;
     document.getElementById('standeeQrImg').src = qrRes.qrDataUrl;
     document.getElementById('standeeBizName').textContent = b.name;
     document.getElementById('standeeLinkText').textContent = qrRes.targetUrl;
@@ -569,13 +582,13 @@ async function loadAdminPlatform() {
 
     tbody.innerHTML = p.businesses.map(b => `
       <tr class="border-b border-slate-100 hover:bg-slate-50 text-xs text-slate-700">
-        <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(b.name)}</td>
-        <td class="py-3 px-4 text-slate-500">${escapeHtml(b.category)}</td>
-        <td class="py-3 px-4 font-mono text-[11px]">${escapeHtml(b.slug)}</td>
-        <td class="py-3 px-4 font-semibold">${b.customer_count}</td>
-        <td class="py-3 px-4 font-semibold">${b.review_count}</td>
-        <td class="py-3 px-4">
-          <a href="/review.html?slug=${b.slug}" target="_blank" class="text-indigo-600 hover:underline">
+        <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHtml(b.name)}</td>
+        <td class="py-3.5 px-4 text-slate-500 font-medium">${escapeHtml(b.category)}</td>
+        <td class="py-3.5 px-4 font-mono text-[11px] font-bold text-blue-700">${escapeHtml(b.slug)}</td>
+        <td class="py-3.5 px-4 font-bold">${b.customer_count}</td>
+        <td class="py-3.5 px-4 font-bold text-emerald-700">${b.review_count}</td>
+        <td class="py-3.5 px-4">
+          <a href="/review.html?slug=${b.slug}" target="_blank" class="text-blue-700 hover:text-blue-900 font-bold flex items-center gap-1">
             Open Funnel ↗
           </a>
         </td>
@@ -594,9 +607,9 @@ function showToast(message, type = 'info') {
   if (!container) return;
 
   const toast = document.createElement('div');
-  const bg = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-slate-800');
-  toast.className = `${bg} text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl mb-2 flex items-center justify-between gap-3 animate-fade-in`;
-  toast.innerHTML = `<span>${escapeHtml(message)}</span><button class="opacity-75 hover:opacity-100 font-bold ml-2">&times;</button>`;
+  const bg = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-slate-900');
+  toast.className = `${bg} text-white text-xs font-bold px-4 py-3 rounded-xl shadow-2xl mb-2 flex items-center justify-between gap-3 animate-fade-in pointer-events-auto border border-white/10`;
+  toast.innerHTML = `<span>${escapeHtml(message)}</span><button class="opacity-75 hover:opacity-100 font-black ml-2">&times;</button>`;
 
   toast.querySelector('button').addEventListener('click', () => toast.remove());
   container.appendChild(toast);

@@ -12,36 +12,37 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 min-h-screen flex flex-col justify-between p-4">
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-slate-800 min-h-screen flex flex-col justify-between p-4 selection:bg-amber-400 selection:text-slate-900">
 
   <!-- Header / Business Header -->
-  <header class="max-w-md mx-auto w-full pt-6 pb-2 text-center">
-    <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/20 mb-3">
-      <i data-lucide="store" class="w-6 h-6"></i>
+  <header class="max-w-md mx-auto w-full pt-6 pb-2 text-center text-white">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-700 to-amber-500 text-white shadow-xl shadow-blue-500/20 mb-3 border border-white/20">
+      <i data-lucide="store" class="w-7 h-7"></i>
     </div>
-    <h1 id="bizNameHeading" class="text-2xl font-black text-slate-900 tracking-tight">Apex Auto Repair</h1>
-    <p id="bizCategorySub" class="text-xs text-slate-500 font-medium">Automotive & Mechanics</p>
+    <h1 id="bizNameHeading" class="text-2xl font-black text-white tracking-tight drop-shadow-sm">ReviewRocket Partner</h1>
+    <p id="bizCategorySub" class="text-xs text-indigo-200 font-medium tracking-wide uppercase mt-1">Verified Service Provider</p>
   </header>
 
   <!-- Funnel Content Container -->
   <main class="max-w-md mx-auto w-full my-auto py-4">
 
     <!-- Loading State -->
-    <div id="loadingState" class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center">
-      <div class="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-      <p class="text-xs text-slate-500 font-medium">Loading your personalized review experience...</p>
+    <div id="loadingState" class="bg-white rounded-3xl p-8 border border-slate-100 shadow-2xl text-center">
+      <div class="w-10 h-10 border-4 border-blue-600 border-t-amber-400 rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="text-sm font-bold text-slate-800">Preparing your feedback experience...</p>
+      <p class="text-xs text-slate-400 mt-1">Loading verified business parameters</p>
     </div>
 
     <!-- Step 1: Star Rating Selection Card -->
-    <div id="step1Card" class="hidden bg-white rounded-3xl p-8 border border-slate-200/80 shadow-2xl transition-all">
+    <div id="step1Card" class="hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-2xl transition-all">
       <div class="text-center mb-6">
-        <span id="customerGreeting" class="text-xs font-bold text-indigo-600 uppercase tracking-wider block mb-1">Hi there!</span>
-        <h2 class="text-xl font-extrabold text-slate-900">How was your recent experience?</h2>
-        <p id="serviceNameDisplay" class="text-xs text-slate-500 mt-1">Please take a moment to rate our service</p>
+        <span id="customerGreeting" class="text-xs font-bold text-blue-700 uppercase tracking-widest block mb-1">Hi there!</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">How was your recent experience?</h2>
+        <p id="serviceNameDisplay" class="text-xs text-slate-500 mt-1.5 font-medium">Please rate our service today</p>
       </div>
 
       <!-- 5-Star Interactive Rating Widget -->
-      <div class="flex items-center justify-center gap-2 py-4 my-2">
+      <div class="flex items-center justify-center gap-2.5 py-6 my-2 bg-slate-50/80 rounded-2xl border border-slate-100">
         <button type="button" class="star-btn text-4xl text-slate-300 hover:text-amber-400 focus:outline-none transition" data-star="1">★</button>
         <button type="button" class="star-btn text-4xl text-slate-300 hover:text-amber-400 focus:outline-none transition" data-star="2">★</button>
         <button type="button" class="star-btn text-4xl text-slate-300 hover:text-amber-400 focus:outline-none transition" data-star="3">★</button>
@@ -49,100 +50,114 @@
         <button type="button" class="star-btn text-4xl text-slate-300 hover:text-amber-400 focus:outline-none transition" data-star="5">★</button>
       </div>
 
-      <div id="ratingDescription" class="text-center text-xs font-semibold text-slate-400 h-4 mb-4">
+      <div id="ratingDescription" class="text-center text-xs font-semibold text-slate-400 h-5 mb-2 mt-2">
         Tap a star to rate
       </div>
     </div>
 
     <!-- Step 2-A: Positive Review Funnel (4-5 Stars -> Gemini AI Drafts + Google Maps Boost) -->
-    <div id="stepPositiveCard" class="hidden bg-white rounded-3xl p-8 border border-slate-200/80 shadow-2xl animate-fade-in">
+    <div id="stepPositiveCard" class="hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-2xl animate-fade-in">
       <div class="text-center mb-6">
-        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner">
-          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner border border-emerald-100">
+          <i data-lucide="sparkles" class="w-7 h-7 text-emerald-500"></i>
         </div>
-        <h2 class="text-xl font-extrabold text-slate-900">Thank you so much! 🎉</h2>
-        <p class="text-xs text-slate-500 mt-1">We are thrilled you had a 5-star experience. Would you mind sharing this on Google Maps?</p>
+        <h2 class="text-2xl font-black text-slate-900">Thank you so much! 🎉</h2>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">We are thrilled you had a 5-star experience! Would you take 15 seconds to share this on Google Maps?</p>
       </div>
 
       <!-- Gemini AI Review Drafts Helper -->
-      <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 mb-6">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold text-indigo-900 flex items-center gap-1">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-600"></i> Gemini AI Review Ideas (Tap to copy)
+      <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 mb-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i> Gemini AI Review Ideas
           </span>
-          <span class="text-[10px] text-indigo-500 font-semibold">1-Click Copy</span>
+          <span class="text-[10px] bg-blue-200/60 text-blue-800 font-bold px-2 py-0.5 rounded-full">1-Tap Copy</span>
         </div>
         <div id="aiDraftsContainer" class="space-y-2"></div>
       </div>
 
       <!-- Selected or Custom Review Text Box -->
       <div class="mb-5">
-        <label class="block text-xs font-semibold text-slate-700 mb-1">Your Review Text (Optional):</label>
-        <textarea id="positiveReviewText" rows="3" placeholder="You can paste one of the AI drafts above or write your own thoughts here..." class="w-full p-3 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Your Review Text (Optional):</label>
+        <textarea id="positiveReviewText" rows="3" placeholder="You can tap one of the AI drafts above to copy it, or type your own review here..." class="w-full p-3.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"></textarea>
       </div>
 
       <!-- Google Review Intent Button -->
-      <a id="postToGoogleBtn" href="#" target="_blank" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold rounded-2xl text-sm shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5">
+      <a id="postToGoogleBtn" href="#" target="_blank" class="w-full py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-700 hover:from-emerald-700 hover:to-blue-800 text-white font-black rounded-2xl text-sm shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
         <i data-lucide="map-pin" class="w-4 h-4"></i>
         <span>Post Review on Google Maps</span>
-        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        <i data-lucide="external-link" class="w-4 h-4"></i>
       </a>
 
-      <p class="text-[10px] text-center text-slate-400 mt-3">
-        Takes less than 15 seconds. It helps our local business tremendously!
+      <p class="text-[11px] text-center text-slate-400 mt-3 font-medium">
+        ⭐ Helps our local business tremendously and takes under 15 seconds!
       </p>
     </div>
 
     <!-- Step 2-B: Shielded Friction Funnel (1-3 Stars -> Private Internal Resolution) -->
-    <div id="stepNegativeCard" class="hidden bg-white rounded-3xl p-8 border border-slate-200/80 shadow-2xl animate-fade-in">
+    <div id="stepNegativeCard" class="hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-2xl animate-fade-in">
       <div class="text-center mb-6">
-        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner">
-          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner border border-rose-100">
+          <i data-lucide="shield-alert" class="w-7 h-7"></i>
         </div>
-        <h2 class="text-xl font-extrabold text-slate-900">We are so sorry.</h2>
-        <p class="text-xs text-slate-500 mt-1">Your satisfaction is our #1 priority. Please tell our management team what happened so we can make this right.</p>
+        <h2 class="text-2xl font-black text-slate-900">We appreciate your honesty 🙏</h2>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">We apologize that our service fell short of your expectations. Please share what went wrong so management can resolve it immediately.</p>
       </div>
 
       <form id="negativeFeedbackForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">What went wrong during your visit?</label>
-          <textarea id="negativeFeedbackText" required rows="4" placeholder="Please share any details about wait time, staff, pricing, or service quality..." class="w-full p-3 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">What could we have done better?</label>
+          <textarea id="negativeFeedbackText" required rows="4" placeholder="Please tell us details about your experience (e.g. wait times, quality, pricing, communication)..." class="w-full p-3.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">How can our manager reach you?</label>
-          <input type="text" id="contactInfoInput" placeholder="Your phone number or email" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Your Direct Contact (For Manager Follow-Up)</label>
+          <input type="text" id="contactInfoInput" placeholder="Phone number or email address (optional)" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none">
         </div>
 
-        <button type="submit" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-xs shadow-lg transition flex items-center justify-center gap-2">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Submit Direct to Management</span>
+        <div class="p-3 bg-amber-50/80 border border-amber-200 rounded-xl flex items-center gap-2.5 text-[11px] text-amber-900 font-medium">
+          <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span>This feedback is sent directly to the business owner and will not be posted publicly.</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shadow-md transition">
+          Submit Private Feedback to Management
         </button>
       </form>
     </div>
 
-    <!-- Step 3: Submission Confirmation Card -->
-    <div id="stepSuccessCard" class="hidden bg-white rounded-3xl p-8 border border-slate-200 shadow-2xl text-center animate-fade-in">
-      <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+    <!-- Step 3: Success Completion Card -->
+    <div id="stepSuccessCard" class="hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-2xl text-center animate-fade-in">
+      <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
         <i data-lucide="check" class="w-8 h-8"></i>
       </div>
-      <h2 class="text-xl font-black text-slate-900 mb-2">Feedback Received</h2>
-      <p id="successMessageText" class="text-xs text-slate-500 leading-relaxed">
-        Thank you for helping us improve our local service. Our leadership has received your report.
+      <h2 class="text-2xl font-black text-slate-900 mb-2">Feedback Received!</h2>
+      <p id="successMessageText" class="text-xs text-slate-600 mb-6 leading-relaxed">
+        Thank you for helping us improve our local services. Our management team has been alerted and will review your notes promptly.
       </p>
+      <a href="/" class="inline-flex items-center justify-center px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+        Close Window
+      </a>
     </div>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="max-w-md mx-auto w-full py-4 text-center text-[10px] text-slate-400">
-    Powered by <span class="font-bold text-indigo-600">ReviewRocket</span> · Automated Google Maps Reputation Engine
+  <!-- Footer Branding -->
+  <footer class="max-w-md mx-auto w-full text-center text-xs text-slate-400 py-4">
+    <div class="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 font-medium">
+      <span>Powered by</span>
+      <span class="font-extrabold text-blue-400 tracking-tight">ReviewRocket</span>
+      <span>•</span>
+      <span class="text-amber-400">Reputation Intelligence</span>
+    </div>
   </footer>
 
   <script src="/js/api.js"></script>
   <script>
-    let currentToken = null;
-    let currentSlug = null;
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentToken = urlParams.get('token');
+    const currentSlug = urlParams.get('slug');
+
     let businessConfig = null;
     let customerData = null;
     let selectedRating = 0;
@@ -156,21 +171,12 @@
     };
 
     document.addEventListener('DOMContentLoaded', async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      currentToken = urlParams.get('token');
-      currentSlug = urlParams.get('slug');
-
-      // If no token or slug, default to demo slug
-      if (!currentToken && !currentSlug) {
-        currentSlug = 'apex-auto-repair';
-      }
-
-      await loadLandingData();
+      await loadFunnelData();
       setupRatingInteractions();
       if (window.lucide) window.lucide.createIcons();
     });
 
-    async function loadLandingData() {
+    async function loadFunnelData() {
       try {
         const res = await API.getReviewLanding(currentToken, currentSlug);
         businessConfig = res.business;
@@ -181,18 +187,22 @@
 
         if (customerData && customerData.name) {
           document.getElementById('customerGreeting').textContent = `Hi ${customerData.name}!`;
-          if (customerData.serviceRendered) {
-            document.getElementById('serviceNameDisplay').textContent = `Regarding your recent: ${customerData.serviceRendered}`;
-          }
+        }
+        if (customerData && customerData.service_rendered) {
+          document.getElementById('serviceNameDisplay').textContent = `Regarding your recent: ${customerData.service_rendered}`;
         }
 
         document.getElementById('loadingState').classList.add('hidden');
         document.getElementById('step1Card').classList.remove('hidden');
       } catch (err) {
         document.getElementById('loadingState').innerHTML = `
-          <div class="text-rose-500 text-sm font-bold mb-2">Review Link Expired or Not Found</div>
-          <p class="text-xs text-slate-500">${err.message}</p>
+          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-1">Invalid or Expired Review Link</h3>
+          <p class="text-xs text-slate-500">${err.message || 'Please check your link or contact the business.'}</p>
         `;
+        if (window.lucide) window.lucide.createIcons();
       }
     }
 
@@ -250,7 +260,7 @@
 
           document.getElementById('stepNegativeCard').classList.add('hidden');
           document.getElementById('stepSuccessCard').classList.remove('hidden');
-          document.getElementById('successMessageText').textContent = res.message;
+          document.getElementById('successMessageText').textContent = res.message || 'Thank you! Your feedback has been forwarded to executive management.';
         } catch (err) {
           alert('Error submitting feedback: ' + err.message);
         }
@@ -259,7 +269,6 @@
 
     async function handleStarSelected(rating) {
       document.getElementById('step1Card').classList.add('hidden');
-
       const threshold = businessConfig.sentimentThreshold || 4;
 
       if (rating >= threshold) {
@@ -267,7 +276,6 @@
         triggerConfetti();
         document.getElementById('stepPositiveCard').classList.remove('hidden');
 
-        // Submit rating to API
         try {
           const res = await API.submitReviewFeedback({
             token: currentToken,
@@ -283,12 +291,12 @@
           // Render Gemini AI review drafts
           const container = document.getElementById('aiDraftsContainer');
           container.innerHTML = (res.aiReviewDrafts || []).map((draft, i) => `
-            <div onclick="selectDraft('${escapeJs(draft)}')" class="p-2.5 bg-white border border-indigo-100 rounded-xl text-xs text-slate-700 hover:border-indigo-400 hover:shadow-sm cursor-pointer transition">
-              <div class="flex items-center justify-between text-[10px] text-indigo-600 font-bold mb-1">
-                <span>Option ${i + 1}</span>
-                <span class="text-slate-400 font-normal">Tap to select & copy</span>
+            <div onclick="selectDraft('${escapeJs(draft)}')" class="p-3 bg-white border border-blue-100 rounded-xl text-xs text-slate-700 hover:border-blue-400 hover:shadow-md cursor-pointer transition">
+              <div class="flex items-center justify-between text-[10px] text-blue-700 font-bold mb-1">
+                <span class="flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3 text-amber-500 inline"></i> Option ${i + 1}</span>
+                <span class="text-slate-400 font-normal">Tap to copy & paste</span>
               </div>
-              <p class="italic">"${draft}"</p>
+              <p class="italic font-medium text-slate-800">"${draft}"</p>
             </div>
           `).join('');
 
@@ -307,15 +315,15 @@
     window.selectDraft = function(text) {
       document.getElementById('positiveReviewText').value = text;
       navigator.clipboard.writeText(text).then(() => {
-        alert('Review draft copied! When the Google Review window opens, simply paste it in.');
+        alert('Review draft copied! When the Google Maps review box opens, simply paste it in.');
       });
     };
 
     function triggerConfetti() {
       if (window.confetti) {
         window.confetti({
-          particleCount: 80,
-          spread: 70,
+          particleCount: 90,
+          spread: 75,
           origin: { y: 0.6 }
         });
       }

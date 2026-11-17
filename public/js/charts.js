@@ -1,5 +1,6 @@
 /**
  * ReviewRocket Telemetry Charts Integration (Chart.js)
+ * Polished Executive Color Palette: Emerald, Amber, Rose, Navy & Indigo
  */
 
 let ratingDistributionChart = null;
@@ -18,30 +19,57 @@ function renderTelemetryCharts(metrics) {
     ratingDistributionChart = new Chart(ctxBar, {
       type: 'bar',
       data: {
-        labels: ['5 Stars ⭐', '4 Stars ⭐', '3 Stars ⭐', '2 Stars ⭐', '1 Star ⭐'],
+        labels: ['5 Stars ★', '4 Stars ★', '3 Stars ★', '2 Stars ★', '1 Star ★'],
         datasets: [{
           label: 'Customer Ratings',
           data: [starDist[5], starDist[4], starDist[3], starDist[2], starDist[1]],
           backgroundColor: [
-            '#10b981', // Emerald 500
-            '#34d399', // Emerald 400
-            '#f59e0b', // Amber 500
-            '#f87171', // Red 400
-            '#ef4444'  // Red 500
+            '#10b981', // 5-Star Emerald 500
+            '#34d399', // 4-Star Emerald 400
+            '#c9a227', // 3-Star Executive Gold
+            '#fb923c', // 2-Star Amber/Orange
+            '#ef4444'  // 1-Star Crimson Rose
           ],
-          borderRadius: 6
+          borderColor: [
+            '#059669',
+            '#10b981',
+            '#b08f1e',
+            '#ea580c',
+            '#dc2626'
+          ],
+          borderWidth: 1.5,
+          borderRadius: 8
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: false }
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0a1e3c',
+            titleFont: { family: 'Plus Jakarta Sans', weight: 'bold' },
+            bodyFont: { family: 'Plus Jakarta Sans' },
+            padding: 10,
+            cornerRadius: 8
+          }
         },
         scales: {
           y: {
             beginAtZero: true,
-            ticks: { precision: 0 }
+            grid: {
+              color: '#f1f5f9'
+            },
+            ticks: {
+              precision: 0,
+              font: { family: 'Plus Jakarta Sans', size: 11 }
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: {
+              font: { family: 'Plus Jakarta Sans', weight: '600', size: 11 }
+            }
           }
         }
       }
@@ -59,11 +87,14 @@ function renderTelemetryCharts(metrics) {
     sentimentDonutChart = new Chart(ctxDonut, {
       type: 'doughnut',
       data: {
-        labels: ['Google Boosted (Public)', 'Shielded Friction (Internal)'],
+        labels: ['Google Boosted (Public 5★)', 'Shielded Friction (Private Resolv)'],
         datasets: [{
           data: [boosted, deflected],
-          backgroundColor: ['#4f46e5', '#f43f5e'],
-          hoverOffset: 4
+          backgroundColor: ['#004a97', '#c9a227'],
+          hoverBackgroundColor: ['#003366', '#b08f1e'],
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          hoverOffset: 6
         }]
       },
       options: {
@@ -72,10 +103,19 @@ function renderTelemetryCharts(metrics) {
         plugins: {
           legend: {
             position: 'bottom',
-            labels: { boxWidth: 12, font: { size: 11 } }
+            labels: {
+              boxWidth: 12,
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+              padding: 12
+            }
+          },
+          tooltip: {
+            backgroundColor: '#0a1e3c',
+            padding: 10,
+            cornerRadius: 8
           }
         },
-        cutout: '70%'
+        cutout: '68%'
       }
     });
   }

@@ -8,10 +8,11 @@ getDb();
 const server = app.listen(config.port, () => {
   console.log(`====================================================`);
   console.log(`🚀 ReviewRocket Engine is running!`);
-  console.log(`📍 Server URL:      ${config.appUrl}`);
+  console.log(`🌐 Server URL:      ${config.appUrl}`);
   console.log(`📊 Admin Portal:    ${config.appUrl}/index.html`);
-  console.log(`⭐ Review Funnel:   ${config.appUrl}/review.html?slug=apex-auto-repair`);
-  console.log(`🩺 Health Check:    ${config.appUrl}/api/health`);
+  console.log(`⭐ Finonra Funnel:  ${config.appUrl}/review.html?slug=finonra-finance`);
+  console.log(`⭐ Apex Funnel:     ${config.appUrl}/review.html?slug=apex-auto-repair`);
+  console.log(`🏥 Health Check:    ${config.appUrl}/api/health`);
   console.log(`⚙️  Environment:     ${config.env}`);
   console.log(`====================================================`);
 });

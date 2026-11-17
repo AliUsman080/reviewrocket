@@ -1,0 +1,1098 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:skinUrl='#' b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:include data='blog' name='all-head-content'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+
+  <!-- ============================================================
+       ADSENSE SCRIPT (AD SLOT 0)
+       Apna Publisher ID yahan lagayein: ca-pub-XXXXXXXXXXXXXXXX
+       (AdSense Account -> Account Settings -> Publisher ID)
+       ============================================================ -->
+  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX'/>
+
+  <b:skin><![CDATA[
+/* ======================================================
+   FINONRA FINANCE - Professional Blogger Template v1.0
+   IMF Blog style | Blue/White Finance Theme
+   ====================================================== */
+:root{
+  --blue:#004a97;
+  --blue-dark:#003366;
+  --navy:#0a1e3c;
+  --gold:#c9a227;
+  --text:#232a36;
+  --muted:#5f6b7c;
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --border:#e2e9f3;
+  --radius:10px;
+  --shadow:0 2px 10px rgba(10,30,60,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65}
+a{text-decoration:none;color:var(--blue)}
+img{max-width:100%;border:0}
+.container{max-width:1180px;margin:0 auto;padding:0 16px}
+.clearfix::after{content:'';display:block;clear:both}
+
+/* ---------- TOP BAR ---------- */
+.topbar{background:var(--navy);color:#c7d4e8;font-size:12.5px;padding:7px 0}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar a{color:#c7d4e8}
+.topbar a:hover{color:#fff}
+.topbar-social a{margin-left:10px;font-weight:600}
+
+/* ---------- HEADER ---------- */
+.site-header{background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo-text{font-family:'Barlow',sans-serif;font-size:32px;font-weight:800;color:var(--blue);letter-spacing:-.5px}
+.logo-text .fin{color:var(--blue)}
+.logo-text .fra{color:var(--gold)}
+.logo-desc{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.4px;text-transform:uppercase}
+.logo-img{max-height:60px;width:auto}
+.header-right{display:flex;align-items:center;gap:14px}
+.search-form{display:flex;border:2px solid var(--blue);border-radius:8px;overflow:hidden}
+.search-form input{border:0;outline:0;padding:10px 14px;width:220px;font-size:14px;font-family:inherit}
+.search-form button{background:var(--blue);color:#fff;border:0;padding:0 18px;cursor:pointer;font-size:16px}
+.search-form button:hover{background:var(--blue-dark)}
+
+/* ---------- NAVIGATION ---------- */
+.main-nav{background:var(--blue);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,51,102,.25)}
+.nav-inner{display:flex;align-items:center}
+.nav-toggle{display:none}
+.nav-btn{display:none;color:#fff;font-size:24px;padding:10px 14px;cursor:pointer}
+.nav-menu{list-style:none;display:flex;flex-wrap:wrap;width:100%}
+.nav-menu li a{display:block;color:#fff;font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.6px;padding:14px 18px;transition:background .2s}
+.nav-menu li a:hover{background:var(--blue-dark)}
+
+/* ---------- TICKER ---------- */
+.ticker{background:#fff;border-bottom:1px solid var(--border);overflow:hidden}
+.ticker-inner{display:flex;align-items:center;gap:14px;padding:9px 0}
+.ticker-badge{background:var(--gold);color:#1c1400;font-family:'Barlow';font-weight:800;font-size:11px;padding:3px 10px;border-radius:4px;letter-spacing:1px;flex-shrink:0}
+.ticker-wrap{overflow:hidden;flex:1}
+.ticker-track{display:inline-block;white-space:nowrap;animation:ticker 32s linear infinite;font-size:13.5px;color:var(--muted)}
+.ticker-track span{margin-right:56px}
+.ticker-track b{color:var(--blue);font-weight:600}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* ---------- AD BOXES ---------- */
+.ad-box{background:#fbfcfe;border:1px dashed #b9c7db;border-radius:8px;padding:12px;text-align:center;margin:0 0 24px}
+.ad-label{display:block;font-size:10px;letter-spacing:2px;color:#8a97ab;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.ad-slot{display:flex;justify-content:center;align-items:center;min-height:90px}
+.ad-300x250{min-height:250px}
+.ad-300x600{min-height:600px}
+.ad-leaderboard{min-height:110px}
+.ad-placeholder{color:#9aa8bd;font-size:13px;padding:14px}
+
+/* ---------- LAYOUT ---------- */
+.main-wrapper{display:grid;grid-template-columns:1fr 320px;gap:28px;padding:28px 0}
+.main-col{min-width:0}
+.side-col{min-width:0}
+
+/* ---------- POST GRID CARDS ---------- */
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(10,30,60,.12)}
+.card-thumb{position:relative;display:block;overflow:hidden;background:#dfe7f3;padding-top:56%}
+.card-thumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.post-card:hover .card-thumb img{transform:scale(1.06)}
+.card-noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow';font-size:52px;font-weight:800;color:#b6c4da}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-labels{display:flex;flex-wrap:wrap;gap:6px}
+.card-label{font-family:'Barlow';font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);background:#e8f1fb;padding:3px 9px;border-radius:3px}
+.card-label:hover{background:var(--blue);color:#fff}
+.card-title{font-family:'Barlow';font-size:19px;font-weight:700;line-height:1.3}
+.card-title a{color:var(--text)}
+.card-title a:hover{color:var(--blue)}
+.card-meta{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.card-snippet{font-size:14px;color:var(--muted);flex:1}
+.read-more{font-family:'Barlow';font-weight:700;font-size:13.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-top:auto}
+.read-more:hover{color:var(--blue)}
+
+/* Featured first card (hero style) */
+.post-grid .post-card:first-child{grid-column:span 3;flex-direction:row}
+.post-grid .post-card:first-child .card-thumb{flex:0 0 56%;padding-top:0;height:330px}
+.post-grid .post-card:first-child .card-body{flex:1;justify-content:center;padding:26px 30px;gap:12px}
+.post-grid .post-card:first-child .card-title{font-size:29px;line-height:1.2}
+.post-grid .post-card:first-child .card-snippet{font-size:15.5px}
+
+/* Section heading (archive etc.) */
+.section-title{font-family:'Barlow';font-size:22px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin:0 0 18px;padding-bottom:10px;border-bottom:3px solid var(--blue);display:inline-block}
+
+/* ---------- SINGLE POST ---------- */
+.single-post{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 34px;margin-bottom:24px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.breadcrumb a{color:var(--muted)}
+.breadcrumb a:hover{color:var(--blue)}
+.single-post h1.post-title,.single-post h3.post-title{font-family:'Barlow';font-size:32px;font-weight:800;line-height:1.2;color:var(--navy);margin-bottom:14px}
+.post-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.post-meta .author{color:var(--blue);font-weight:600}
+.post-hero{width:100%;border-radius:8px;margin-bottom:22px}
+.post-body{font-size:16.5px;line-height:1.8;color:#2c3547}
+.post-body h2,.post-body h3,.post-body h4{font-family:'Barlow';color:var(--navy);margin:26px 0 12px;line-height:1.3}
+.post-body p{margin-bottom:16px}
+.post-body img{border-radius:8px}
+.post-body a{color:var(--blue);text-decoration:underline}
+.post-body blockquote{border-left:4px solid var(--gold);background:#faf6e8;padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-style:italic}
+.post-body ul,.post-body ol{margin:0 0 16px 24px}
+.post-tags{margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+.post-tags a{display:inline-block;background:#e8f1fb;color:var(--blue);font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:4px;margin:4px 6px 0 0}
+.post-tags a:hover{background:var(--blue);color:#fff}
+.share-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.share-box span{font-family:'Barlow';font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.share-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;padding:8px 16px;border-radius:6px}
+.share-btn:hover{opacity:.88}
+.sh-fb{background:#1877f2}
+.sh-x{background:#111}
+.sh-wa{background:#25d366}
+.sh-tg{background:#229ed9}
+
+/* ---------- COMMENTS ---------- */
+.comments-area{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;margin-top:24px}
+.comments-area h3{font-family:'Barlow';font-size:20px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.comment-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.comment-header{font-size:13px;margin-bottom:6px}
+.comment-header b{color:var(--blue)}
+.comment-header .cdate{color:var(--muted);margin-left:8px}
+.comment-body{font-size:14.5px}
+#comment-editor{width:100%;border:0;border-radius:8px}
+.no-comments{color:var(--muted);font-size:14px;padding:8px 0}
+
+/* ---------- PAGER ---------- */
+.blog-pager{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0}
+.pager-btn{display:inline-block;font-family:'Barlow';font-weight:700;font-size:14px;letter-spacing:.5px;background:var(--blue);color:#fff;padding:11px 22px;border-radius:6px;text-transform:uppercase}
+.pager-btn:hover{background:var(--blue-dark);color:#fff}
+
+/* ---------- SIDEBAR ---------- */
+.side-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:24px}
+.side-title{font-family:'Barlow';font-size:17px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;padding-left:11px;border-left:4px solid var(--gold)}
+.side-card ul{list-style:none}
+.side-card ul li{padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+.side-card ul li:last-child{border-bottom:0}
+.side-card ul li a{color:var(--text);font-weight:500}
+.side-card ul li a:hover{color:var(--blue)}
+.widget-content .popular-posts li a{font-weight:600}
+.side-card .post-count{color:var(--muted);font-size:12px}
+.subscribe-box{text-align:center}
+.subscribe-box p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.subscribe-btn{display:inline-block;background:var(--gold);color:#1c1400;font-family:'Barlow';font-weight:800;font-size:14px;letter-spacing:.6px;padding:11px 26px;border-radius:6px}
+.subscribe-btn:hover{background:#b08f1e;color:#1c1400}
+
+/* ---------- FOOTER ---------- */
+.site-footer{background:var(--navy);color:#c7d4e8;margin-top:36px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px;padding:44px 16px 30px}
+.f-col h3{font-family:'Barlow';font-size:18px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid rgba(255,255,255,.15)}
+.f-col p{font-size:14px;line-height:1.7}
+.f-col ul{list-style:none}
+.f-col ul li{padding:5px 0}
+.f-col ul li a{color:#c7d4e8;font-size:14px}
+.f-col ul li a:hover{color:#fff}
+.f-social{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.f-social a{display:inline-block;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:600;padding:7px 13px;border-radius:5px}
+.f-social a:hover{background:var(--gold);color:#1c1400}
+.f-disclaimer{font-size:12px;color:#8fa2bd}
+.footer-bottom{background:#071630;border-top:1px solid rgba(255,255,255,.08);padding:14px 0;font-size:13px;text-align:center;color:#8fa2bd}
+.footer-bottom a{color:#c7d4e8;font-weight:600}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1020px){
+  .post-grid{grid-template-columns:repeat(2,1fr)}
+  .post-grid .post-card:first-child{grid-column:span 2;flex-direction:column}
+  .post-grid .post-card:first-child .card-thumb{flex:none;height:280px}
+  .main-wrapper{grid-template-columns:1fr}
+  .side-col{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}
+}
+@media (max-width:720px){
+  .topbar .topbar-social{display:none}
+  .header-inner{justify-content:center;text-align:center}
+  .logo{align-items:center}
+  .search-form input{width:170px}
+  .nav-btn{display:block}
+  .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--blue-dark);flex-direction:column;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+  .nav-menu li a{padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  #nav-toggle:checked ~ .nav-menu{display:flex}
+  .post-grid{grid-template-columns:1fr}
+  .post-grid .post-card:first-child{grid-column:span 1}
+  .post-grid .post-card:first-child .card-title{font-size:24px}
+  .side-col{grid-template-columns:1fr}
+  .single-post{padding:22px 18px}
+  .single-post h1.post-title,.single-post h3.post-title{font-size:26px}
+  .footer-grid{grid-template-columns:1fr;gap:26px}
+  .ticker-track{font-size:12px}
+  .blog-pager{flex-direction:column}
+  .pager-btn{text-align:center}
+}
+]]></b:skin>
+</head>
+
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<div class='topbar'>
+  <div class='container'>
+    <div class='topbar-left'>Trusted Finance Insights &#8226; Daily Market Updates &#8226; Simple Language</div>
+    <div class='topbar-social'>
+      <a href='#'>Facebook</a><a href='#'>X</a><a href='#'>YouTube</a><a href='#'>Telegram</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HEADER + SEARCH ==================== -->
+<header class='site-header'>
+  <div class='container header-inner'>
+    <b:section class='header-left' id='header' maxwidgets='1' name='Header' showaddelement='no'>
+      <b:widget id='Header1' locked='true' title='Finora Finance (Header)' type='Header' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='displayUrl'/>
+          <b:widget-setting name='displayHeight'>0</b:widget-setting>
+          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+          <b:widget-setting name='useImage'>false</b:widget-setting>
+          <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+          <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+          <b:widget-setting name='displayWidth'>0</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <a class='logo' expr:href='data:blog.homepageUrl'>
+            <b:if cond='data:useImage'>
+              <img class='logo-img' expr:alt='data:title' expr:src='data:sourceUrl'/>
+            <b:else/>
+              <span class='logo-text'>Finonra <span class='fra'>Finance</span></span>
+            </b:if>
+          </a>
+          <b:if cond='data:description'>
+            <p class='logo-desc'><data:description/></p>
+          </b:if>
+        </b:includable>
+        <b:includable id='behindImageStyle'>
+    <b:if cond='data:sourceUrl'>
+      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
+      <b:with value='data:shrinkToFit ? &quot;100%&quot; : &quot;cover&quot;' var='backgroundSize'>
+      <style type='text/css'>
+        .header-widget {
+          background-position: <data:blog.locale.languageAlignment/>;
+          background-repeat: no-repeat;
+          background-size: <data:backgroundSize/>;
+        }
+      </style>
+      </b:with>
+    </b:if>
+  </b:includable>
+        <b:includable id='description'>
+    <p>
+      <data:this.description/>
+    </p>
+  </b:includable>
+        <b:includable id='image'>
+    <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
+      <b:with value='data:shrinkToFit ? &quot;header-widget-img-shrink-to-fit&quot;: &quot;&quot;' var='imageClass'>
+      <b:include data='{                                                 image: data:image,                                                 imageClass: data:imageClass,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+      </b:with>
+    </a>
+  </b:includable>
+        <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .header-widget-img-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+        <b:includable id='title'>
+    <h1>
+      <b:tag cond='data:view.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+        <data:title/>
+      </b:tag>
+    </h1>
+  </b:includable>
+      </b:widget>
+    </b:section>
+    <div class='header-right'>
+      <form action='/search' class='search-form' method='get'>
+        <input autocomplete='off' name='q' placeholder='Search articles...' type='search'/>
+        <button type='submit'>🔍</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class='main-nav'>
+  <div class='container nav-inner'>
+    <input class='nav-toggle' id='nav-toggle' type='checkbox'/>
+    <label class='nav-btn' for='nav-toggle'>&#9776;</label>
+    <ul class='nav-menu'>
+      <li><a expr:href='data:blog.homepageUrl'>Home</a></li>
+      <li><a href='/search/label/Markets'>Markets</a></li>
+      <li><a href='/search/label/Stocks'>Stocks</a></li>
+      <li><a href='/search/label/Crypto'>Crypto</a></li>
+      <li><a href='/search/label/Economy'>Economy</a></li>
+      <li><a href='/search/label/Banking'>Banking</a></li>
+      <li><a href='/search/label/Investing'>Investing</a></li>
+      <li><a href='/p/about.html'>About</a></li>
+      <li><a href='/p/contact.html'>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== MARKET TICKER ==================== -->
+<div class='ticker'>
+  <div class='container ticker-inner'>
+    <span class='ticker-badge'>LIVE</span>
+    <div class='ticker-wrap'>
+      <div class='ticker-track'>
+        <span><b>KSE-100</b> 112,450 &#9650; 1.2%</span><span><b>S&amp;P 500</b> 6,840 &#9660; 0.4%</span><span><b>GOLD</b> $2,912 /oz</span><span><b>CRUDE OIL</b> $78.4 /bbl</span><span><b>BITCOIN</b> $104,300 &#9650; 2.1%</span><span><b>USD/PKR</b> 278.5</span><span><b>EUR/USD</b> 1.092</span><span><b>KSE-100</b> 112,450 &#9650; 1.2%</span><span><b>S&amp;P 500</b> 6,840 &#9660; 0.4%</span><span><b>GOLD</b> $2,912 /oz</span><span><b>CRUDE OIL</b> $78.4 /bbl</span><span><b>BITCOIN</b> $104,300 &#9650; 2.1%</span><span><b>USD/PKR</b> 278.5</span><span><b>EUR/USD</b> 1.092</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== AD SLOT 1: LEADERBOARD (728x90) ====================
+     Blogger Layout -> "Header Ad" widget me apna AdSense code paste karein -->
+<b:section class='ad-top-section' id='ad-top' maxwidgets='1' name='Header Ad' showaddelement='yes'>
+  <b:widget id='HTML1' locked='false' title='Advertisement' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">AD SLOT 1: Apna AdSense 728x90 leader board code yahan paste karein (Layout -> Edit)</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <div class='container' style='padding-top:22px'>
+        <div class='ad-box ad-leaderboard'>
+          <span class='ad-label'>Advertisement</span>
+          <div class='ad-slot'><data:content/></div>
+        </div>
+      </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<!-- ==================== MAIN WRAPPER ==================== -->
+<div class='container main-wrapper'>
+
+  <!-- ===== MAIN COLUMN ===== -->
+  <div class='main-col'>
+    <b:section class='main' id='main' name='Main' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+          <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+          <b:widget-setting name='authorLabel'>By Ali Usman</b:widget-setting>
+          <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+          <b:widget-setting name='showAuthor'>true</b:widget-setting>
+          <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+          <b:widget-setting name='timestampLabel'>-</b:widget-setting>
+          <b:widget-setting name='reactionsLabel'/>
+          <b:widget-setting name='showAuthorProfile'>true</b:widget-setting>
+          <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+          <b:widget-setting name='showLabels'>true</b:widget-setting>
+          <b:widget-setting name='showLocation'>true</b:widget-setting>
+          <b:widget-setting name='postLabelsLabel'/>
+          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+          <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+          <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+          <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+          <b:widget-setting name='showReactions'>false</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main' var='this'>
+
+          <!-- ===== HOMEPAGE / LABEL / ARCHIVE: CARD GRID ===== -->
+          <b:if cond='data:view.isHomepage or data:view.isArchive'>
+            <b:if cond='data:view.isArchive'>
+              <h2 class='section-title'><data:blog.pageName/></h2>
+            </b:if>
+            <div class='post-grid'>
+              <b:loop values='data:posts' var='post'>
+                <article class='post-card'>
+                  <b:if cond='data:post.firstImageUrl'>
+                    <a class='card-thumb' expr:href='data:post.url'>
+                      <img expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+                    </a>
+                  <b:else/>
+                    <a class='card-thumb' expr:href='data:post.url'>
+                      <span class='card-noimg'>F</span>
+                    </a>
+                  </b:if>
+                  <div class='card-body'>
+                    <b:if cond='data:post.labels'>
+                      <div class='card-labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='card-label' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+                    <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                    <div class='card-meta'><span class='date'><data:post.date/></span></div>
+                    <p class='card-snippet'><data:post.snippet/></p>
+                    <a class='read-more' expr:href='data:post.url'>Read More &#8594;</a>
+                  </div>
+                </article>
+              </b:loop>
+            </div>
+            <b:include name='nextprev'/>
+          </b:if>
+
+          <!-- ===== SINGLE POST / PAGE ===== -->
+          <b:if cond='data:view.isPost or data:view.isPage'>
+            <b:loop values='data:posts' var='post'>
+              <article class='single-post'>
+                <div class='breadcrumb'>
+                  <a expr:href='data:blog.homepageUrl'>Home</a> &#8250;
+                  <b:if cond='data:post.labels'>
+                    <b:loop values='data:post.labels' var='label'>
+                      <a expr:href='data:label.url'><data:label.name/></a> &#8250;
+                    </b:loop>
+                  </b:if>
+                  <span><data:post.title/></span>
+                </div>
+                <h1 class='post-title'><data:post.title/></h1>
+                <div class='post-meta'>
+                  <b:if cond='data:post.author'><span class='author'>By <data:post.author/></span></b:if>
+                  <span class='date'><data:post.date/></span>
+                  <b:if cond='data:post.numComments'><span class='comments-count'><data:post.numComments/> Comments</span></b:if>
+                </div>
+                <b:if cond='data:post.firstImageUrl'>
+                  <img class='post-hero' expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+                </b:if>
+                <div class='post-body'>
+                  <data:post.body/>
+                </div>
+
+                <!-- ===== AD SLOT 4: IN-ARTICLE AD (336x280 / responsive) =====
+                     Yahan apna AdSense ad unit ka complete code paste karein.
+                     data-ad-client aur data-ad-slot apne IDs se replace karein. -->
+                <div class='ad-box'>
+                  <span class='ad-label'>Advertisement</span>
+                  <div class='ad-slot'>
+                    <ins class='adsbygoogle' data-ad-client='ca-pub-XXXXXXXXXXXXXXXX' data-ad-format='auto' data-ad-slot='XXXXXXXXXX' data-full-width-responsive='true' style='display:block'/>
+                    <script>
+                      (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                  </div>
+                </div>
+
+                <b:if cond='data:post.labels'>
+                  <div class='post-tags'>
+                    <b:loop values='data:post.labels' var='label'>
+                      <a expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                    </b:loop>
+                  </div>
+                </b:if>
+
+                <div class='share-box'>
+                  <span>Share:</span>
+                  <a class='share-btn sh-fb' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>Facebook</a>
+                  <a class='share-btn sh-x' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url' rel='noopener' target='_blank'>X</a>
+                  <a class='share-btn sh-wa' expr:href='&quot;https://wa.me/?text=&quot; + data:post.url' rel='noopener' target='_blank'>WhatsApp</a>
+                  <a class='share-btn sh-tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url' rel='noopener' target='_blank'>Telegram</a>
+                </div>
+              </article>
+
+              <b:if cond='data:view.isPost'>
+                <b:include data='post' name='comments'/>
+              </b:if>
+            </b:loop>
+            <b:include name='nextprev'/>
+          </b:if>
+
+          <!-- ===== SEARCH / ERROR ===== -->
+          <b:if cond='data:view.isSearch'>
+            <h2 class='section-title'>Search Results: <data:blog.searchQuery/></h2>
+            <div class='post-grid'>
+              <b:loop values='data:posts' var='post'>
+                <article class='post-card'>
+                  <b:if cond='data:post.firstImageUrl'>
+                    <a class='card-thumb' expr:href='data:post.url'>
+                      <img expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+                    </a>
+                  <b:else/>
+                    <a class='card-thumb' expr:href='data:post.url'><span class='card-noimg'>F</span></a>
+                  </b:if>
+                  <div class='card-body'>
+                    <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                    <div class='card-meta'><span class='date'><data:post.date/></span></div>
+                    <p class='card-snippet'><data:post.snippet/></p>
+                    <a class='read-more' expr:href='data:post.url'>Read More &#8594;</a>
+                  </div>
+                </article>
+              </b:loop>
+            </div>
+            <b:include name='nextprev'/>
+          </b:if>
+
+          <b:if cond='data:view.isError'>
+            <div class='single-post' style='text-align:center'>
+              <h1 class='post-title'>404 - Page Not Found</h1>
+              <p style='color:#5f6b7c'>Sorry, the page you are looking for does not exist.</p>
+              <p style='margin-top:16px'><a class='read-more' expr:href='data:blog.homepageUrl'>&#8592; Back to Home</a></p>
+            </div>
+          </b:if>
+
+        </b:includable>
+        <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+        <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+        <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+        <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+        <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+        <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+        <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+        <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+        <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+        <b:includable id='comments' var='post'>
+          <b:if cond='data:post.allowComments'>
+            <section class='comments-area'>
+              <h3>Comments (<data:post.numComments/>)</h3>
+              <b:if cond='data:post.comments'>
+                <b:loop values='data:post.comments' var='comment'>
+                  <div class='comment-item' expr:id='&quot;c&quot; + data:comment.id'>
+                    <div class='comment-header'>
+                      <b:if cond='data:comment.authorUrl'>
+                        <a expr:href='data:comment.authorUrl'><data:comment.author/></a>
+                      <b:else/>
+                        <b><data:comment.author/></b>
+                      </b:if>
+                      <span class='cdate'><data:comment.timestamp/></span>
+                    </div>
+                    <div class='comment-body'><data:comment.body/></div>
+                  </div>
+                </b:loop>
+              <b:else/>
+                <p class='no-comments'>No comments yet. Be the first to comment!</p>
+              </b:if>
+              <b:if cond='data:post.allowNewComments'>
+                <h3 style='margin-top:24px'>Leave a Comment</h3>
+                <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='320' id='comment-editor' name='comment-editor' width='100%'/>
+              <b:else/>
+                <p class='no-comments'>Comments are closed for this post.</p>
+              </b:if>
+            </section>
+          </b:if>
+        </b:includable>
+        <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+        <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+        <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+        <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+        <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+        <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+        <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+        <b:includable id='nextprev'>
+          <div class='blog-pager' id='blog-pager'>
+            <b:if cond='data:newerPageUrl'>
+              <a class='pager-btn newer' expr:href='data:newerPageUrl'>&#8592; Newer Posts</a>
+            </b:if>
+            <b:if cond='data:olderPageUrl'>
+              <a class='pager-btn older' expr:href='data:olderPageUrl'>Older Posts &#8594;</a>
+            </b:if>
+          </div>
+        </b:includable>
+        <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+        <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+        <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+        <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+        <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+        <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+        <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+        <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+        <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+        <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+        <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+        <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+        <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+        <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+        <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+        <b:includable id='tooltipCss'>
+  <!-- LINT.IfChange -->
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+  <!-- LINT.ThenChange(//depot/google3/java/com/google/blogger/b2/layouts/widgets/v2-style.css) -->
+</b:includable>
+      </b:widget>
+    </b:section>
+  </div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class='side-col'>
+    <b:section class='sidebar' id='sidebar' name='Sidebar' showaddelement='yes'>
+      <b:widget id='HTML2' locked='false' title='Advertisement' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">AD SLOT 2: Apna AdSense 300x250 code yahan paste karein (Layout -> Edit)</div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='side-card'>
+            <div class='ad-box ad-300x250'>
+              <span class='ad-label'>Advertisement</span>
+              <div class='ad-slot'><data:content/></div>
+            </div>
+          </div>
+        </b:includable>
+      </b:widget>
+      <b:widget id='PopularPosts1' locked='false' title='Popular Posts' type='PopularPosts' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='numItemsToShow'>3</b:widget-setting>
+          <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+          <b:widget-setting name='showSnippets'>true</b:widget-setting>
+          <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='side-card'>
+            <b:if cond='data:title'><h2 class='side-title'><data:title/></h2></b:if>
+            <div class='widget-content popular-posts'>
+              <ul>
+                <b:loop values='data:posts' var='post'>
+                  <li><a expr:href='data:post.href'><data:post.title/></a></li>
+                </b:loop>
+              </ul>
+            </div>
+          </div>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML3' locked='false' title='Advertisement' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">AD SLOT 3: Apna AdSense 300x600 / 300x250 code yahan paste karein (Layout -> Edit)</div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='side-card'>
+            <div class='ad-box ad-300x600'>
+              <span class='ad-label'>Advertisement</span>
+              <div class='ad-slot'><data:content/></div>
+            </div>
+          </div>
+        </b:includable>
+      </b:widget>
+      <b:widget id='Label1' locked='false' title='Categories' type='Label' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+          <b:widget-setting name='display'>CLOUD</b:widget-setting>
+          <b:widget-setting name='selectedLabelsList'/>
+          <b:widget-setting name='showType'>ALL</b:widget-setting>
+          <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='side-card'>
+            <b:if cond='data:title'><h2 class='side-title'><data:title/></h2></b:if>
+            <div class='widget-content'>
+              <ul>
+                <b:loop values='data:labels' var='label'>
+                  <li><a expr:href='data:label.url'><data:label.name/></a> <span class='post-count'>(<data:label.count/>)</span></li>
+                </b:loop>
+              </ul>
+            </div>
+          </div>
+        </b:includable>
+        <b:includable id='cloud'>
+  <b:loop values='data:labels' var='label'>
+    <span class='label-size'>
+      <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
+      <a class='label-name' expr:href='data:label.url'>
+        <data:label.name/>
+        <b:if cond='data:this.showFreqNumbers'>
+          <span class='label-count'><data:label.count/></span>
+        </b:if>
+      </a>
+    </span>
+  </b:loop>
+</b:includable>
+        <b:includable id='content'>
+  <div class='widget-content'>
+    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
+    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
+    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
+  </div>
+</b:includable>
+        <b:includable id='list'>
+  <ul>
+    <b:loop values='data:labels' var='label'>
+      <li>
+        <a class='label-name' expr:href='data:label.url'>
+          <data:label.name/>
+          <b:if cond='data:this.showFreqNumbers'>
+            <span class='label-count'><data:label.count/></span>
+          </b:if>
+        </a>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+      </b:widget>
+    </b:section>
+  </aside>
+</div>
+
+<!-- ==================== AD SLOT 5: FOOTER LEADERBOARD ==================== -->
+<b:section class='ad-footer-section' id='ad-bottom' maxwidgets='1' name='Footer Ad' showaddelement='yes'>
+  <b:widget id='HTML4' locked='false' title='Advertisement' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">AD SLOT 5: Footer 728x90 ad code yahan paste karein (Layout -> Edit)</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <div class='container'>
+        <div class='ad-box ad-leaderboard'>
+          <span class='ad-label'>Advertisement</span>
+          <div class='ad-slot'><data:content/></div>
+        </div>
+      </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class='site-footer'>
+  <div class='container footer-grid'>
+    <div class='f-col'>
+      <h3>Finonra Finance</h3>
+      <p>Your trusted source for market news, investing guides, banking updates and global economic analysis &#8212; written in simple, easy-to-understand language for everyone.</p>
+    </div>
+    <div class='f-col'>
+      <h3>Categories</h3>
+      <ul>
+        <li><a href='/search/label/Markets'>Markets</a></li>
+        <li><a href='/search/label/Stocks'>Stocks</a></li>
+        <li><a href='/search/label/Crypto'>Crypto</a></li>
+        <li><a href='/search/label/Economy'>Economy</a></li>
+        <li><a href='/search/label/Banking'>Banking</a></li>
+        <li><a href='/search/label/Investing'>Investing</a></li>
+      </ul>
+    </div>
+    <div class='f-col'>
+      <h3>Follow Us</h3>
+      <div class='f-social'>
+        <a href='#'>Facebook</a><a href='#'>X</a><a href='#'>YouTube</a><a href='#'>LinkedIn</a><a href='#'>Telegram</a>
+      </div>
+      <p class='f-disclaimer'>Disclaimer: All content on <data:blog.title/> is for educational purposes only. It is not financial advice. Always do your own research before investing.</p>
+    </div>
+  </div>
+  <div class='footer-bottom'>
+    <div class='container'>
+      <p>&#169; 2026 <a expr:href='data:blog.homepageUrl'><data:blog.title/></a> &#8212; All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
