@@ -5,6 +5,7 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const { Readable } = require('stream');
 const csv = require('csv-parser');
 const { getDb } = require('../db/database');
 const { dispatchReviewInvite } = require('../services/notificationService');
@@ -91,12 +92,13 @@ function getCustomers(req, res, next) {
     }
     const totalCount = db.prepare(countQuery).get(...countParams).count;
 
+    const baseUrl = config.getBaseUrl(req);
     res.json({
       success: true,
       total: totalCount,
       customers: customers.map(c => ({
         ...c,
-        inviteUrl: `${config.appUrl}/review.html?token=${c.invite_token}`
+        inviteUrl: `${baseUrl}/review.html?token=${c.invite_token}`
       }))
     });
   } catch (err) {
@@ -169,7 +171,7 @@ async function createCustomer(req, res, next) {
     `).run(businessId, JSON.stringify({ customerId, channel: request_channel, token }));
 
     // Dispatch automated notification (SMS/Email/WhatsApp)
-    const inviteUrl = `${config.appUrl}/review.html?token=${token}`;
+    const inviteUrl = `${config.getBaseUrl(req)}/review.html?token=${token}`;
     const dispatchResult = await dispatchReviewInvite({
       customer: { name, phone, email, service_rendered },
       business,
@@ -221,7 +223,7 @@ async function resendInvite(req, res, next) {
       return res.status(404).json({ success: false, error: 'Customer not found or unauthorized' });
     }
 
-    const inviteUrl = `${config.appUrl}/review.html?token=${customer.invite_token}`;
+    const inviteUrl = `${config.getBaseUrl(req)}/review.html?token=${customer.invite_token}`;
 
     const dispatchResult = await dispatchReviewInvite({
       customer,
@@ -299,8 +301,10 @@ function batchUploadCsv(req, res, next) {
       return res.status(400).json({ success: false, error: 'CSV file is required' });
     }
 
+    const baseUrl = config.getBaseUrl(req);
     const filePath = req.file.path;
     const cleanupUpload = () => {
+      if (!filePath) return;
       try {
         fs.unlinkSync(filePath);
       } catch {
@@ -315,8 +319,11 @@ function batchUploadCsv(req, res, next) {
     }
 
     const results = [];
+    const inputStream = req.file.buffer
+      ? Readable.from(req.file.buffer)
+      : fs.createReadStream(filePath);
 
-    fs.createReadStream(filePath)
+    inputStream
       .pipe(csv())
       .on('data', (data) => results.push(data))
       .on('end', async () => {
@@ -363,7 +370,7 @@ function batchUploadCsv(req, res, next) {
             insertEvent.run(businessId, JSON.stringify({ customerId, channel, batch: true }));
 
             // Dispatch invite asynchronously
-            const inviteUrl = `${config.appUrl}/review.html?token=${token}`;
+            const inviteUrl = `${baseUrl}/review.html?token=${token}`;
             dispatchReviewInvite({
               customer: { name, phone, email, service_rendered: service },
               business,

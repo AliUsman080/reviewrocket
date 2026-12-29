@@ -44,7 +44,7 @@ function getBusinessProfile(req, res, next) {
       return res.status(404).json({ success: false, error: 'Business not found' });
     }
 
-    const publicReviewLink = `${config.appUrl}/review.html?slug=${business.slug}`;
+    const publicReviewLink = `${config.getBaseUrl(req)}/review.html?slug=${business.slug}`;
     const allBusinesses = isAdmin ? db.prepare('SELECT id, name, slug, category FROM businesses ORDER BY name ASC').all() : [];
 
     res.json({
@@ -201,7 +201,7 @@ async function getBusinessQrCode(req, res, next) {
       return res.status(404).json({ success: false, error: 'Business tenant not found' });
     }
 
-    const targetUrl = `${config.appUrl}/review.html?slug=${business.slug}`;
+    const targetUrl = `${config.getBaseUrl(req)}/review.html?slug=${business.slug}`;
     const qrDataUrl = await generateQrDataUrl(targetUrl);
 
     res.json({

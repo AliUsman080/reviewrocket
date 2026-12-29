@@ -8,8 +8,10 @@ const customerRoutes = require('./routes/customerRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
+const { ensureDbReady } = require('./db/database');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Security & Core Middlewares
 app.use(cors());
@@ -29,6 +31,16 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Ensure database is initialized (and auto-seeded on serverless cold start)
+app.use('/api', async (req, res, next) => {
+  try {
+    await ensureDbReady();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Mount API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/business', businessRoutes);
@@ -38,7 +50,7 @@ app.use('/api/analytics', analyticsRoutes);
 
 // Fallback to review.html for /r/:token clean links
 app.get('/r/:token', (req, res) => {
-  res.redirect(`/review.html?token=${req.params.token}`);
+  res.redirect(`/review.html?token=${encodeURIComponent(req.params.token)}`);
 });
 
 // Clean redirect to login view

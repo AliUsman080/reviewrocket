@@ -1,23 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 const customerController = require('../controllers/customerController');
 const { authenticateToken } = require('../middleware/auth');
 const { validateCustomer } = require('../middleware/validate');
 
-const uploadDir = path.join(__dirname, '../../uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => cb(null, `import-${Date.now()}-${file.originalname}`)
-});
+// Use in-memory storage so CSV imports work on read-only serverless filesystems (e.g. Vercel)
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const isCsv = /\.csv$/i.test(file.originalname)
