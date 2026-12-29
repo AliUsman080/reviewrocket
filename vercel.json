@@ -1,24 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "outputDirectory": "public",
   "functions": {
-    "api/index.js": {
-      "includeFiles": "{src/db/**,node_modules/better-sqlite3/prebuilds/linux-*.node}"
+    "src/app.js": {
+      "includeFiles": "{src/db/**,public/**,node_modules/better-sqlite3/prebuilds/linux-*.node}"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/r/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/login",
-      "destination": "/api/index.js"
-    }
-  ]
+  }
 }
