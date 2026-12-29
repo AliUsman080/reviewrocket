@@ -1,6 +1,6 @@
 /**
  * ReviewRocket Telemetry Charts Integration (Chart.js)
- * Polished Executive Color Palette: Emerald, Amber, Rose, Navy & Indigo
+ * "Paper & Ink" light palette: Ink (#14212E), Rocket Red (#D8262C), Pine (#1F6F5C), Gold (#B47A20)
  */
 
 let ratingDistributionChart = null;
@@ -24,18 +24,18 @@ function renderTelemetryCharts(metrics) {
           label: 'Customer Ratings',
           data: [starDist[5], starDist[4], starDist[3], starDist[2], starDist[1]],
           backgroundColor: [
-            '#10b981', // 5-Star Emerald 500
-            '#34d399', // 4-Star Emerald 400
-            '#c9a227', // 3-Star Executive Gold
-            '#fb923c', // 2-Star Amber/Orange
-            '#ef4444'  // 1-Star Crimson Rose
+            '#1f6f5c', // 5-Star Pine
+            '#3f8b76', // 4-Star Pine light
+            '#14212e', // 3-Star Ink
+            '#b47a20', // 2-Star Gold
+            '#d8262c'  // 1-Star Rocket Red
           ],
           borderColor: [
-            '#059669',
-            '#10b981',
-            '#b08f1e',
-            '#ea580c',
-            '#dc2626'
+            '#145242',
+            '#1f6f5c',
+            '#0b1620',
+            '#8a5a12',
+            '#b91e23'
           ],
           borderWidth: 1.5,
           borderRadius: 8
@@ -47,28 +47,32 @@ function renderTelemetryCharts(metrics) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#0a1e3c',
+            backgroundColor: '#14212e',
             titleFont: { family: 'Plus Jakarta Sans', weight: 'bold' },
             bodyFont: { family: 'Plus Jakarta Sans' },
             padding: 10,
-            cornerRadius: 8
+            cornerRadius: 8,
+            borderColor: '#d8262c',
+            borderWidth: 1
           }
         },
         scales: {
           y: {
             beginAtZero: true,
             grid: {
-              color: '#f1f5f9'
+              color: '#efe8da'
             },
             ticks: {
               precision: 0,
-              font: { family: 'Plus Jakarta Sans', size: 11 }
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+              color: '#64748b'
             }
           },
           x: {
             grid: { display: false },
             ticks: {
-              font: { family: 'Plus Jakarta Sans', weight: '600', size: 11 }
+              font: { family: 'Plus Jakarta Sans', weight: '700', size: 11 },
+              color: '#0f172a'
             }
           }
         }
@@ -90,8 +94,8 @@ function renderTelemetryCharts(metrics) {
         labels: ['Google Boosted (Public 5★)', 'Shielded Friction (Private Resolv)'],
         datasets: [{
           data: [boosted, deflected],
-          backgroundColor: ['#004a97', '#c9a227'],
-          hoverBackgroundColor: ['#003366', '#b08f1e'],
+          backgroundColor: ['#14212e', '#d8262c'],
+          hoverBackgroundColor: ['#0b1620', '#b91e23'],
           borderColor: '#ffffff',
           borderWidth: 3,
           hoverOffset: 6
@@ -105,14 +109,19 @@ function renderTelemetryCharts(metrics) {
             position: 'bottom',
             labels: {
               boxWidth: 12,
-              font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
-              padding: 12
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '700' },
+              padding: 12,
+              color: '#334155'
             }
           },
           tooltip: {
-            backgroundColor: '#0a1e3c',
+            backgroundColor: '#14212e',
+            titleFont: { family: 'Plus Jakarta Sans', weight: 'bold' },
+            bodyFont: { family: 'Plus Jakarta Sans' },
             padding: 10,
-            cornerRadius: 8
+            cornerRadius: 8,
+            borderColor: '#d8262c',
+            borderWidth: 1
           }
         },
         cutout: '68%'

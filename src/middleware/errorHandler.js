@@ -5,8 +5,13 @@
 function errorHandler(err, req, res, next) {
   console.error('[SERVER ERROR]:', err);
 
-  const statusCode = err.status || err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
+  let statusCode = err.status || err.statusCode || 500;
+  let message = err.message || 'Internal Server Error';
+
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    statusCode = 400;
+    message = 'Uploaded file is too large. Maximum size is 5 MB.';
+  }
 
   res.status(statusCode).json({
     success: false,

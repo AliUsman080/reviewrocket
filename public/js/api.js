@@ -1,5 +1,6 @@
 /**
  * ReviewRocket Frontend API Client
+ * Centralized Fetch Wrapper with JWT Injection and Multi-Tenant Query Support
  */
 
 const API = {
@@ -30,7 +31,7 @@ const API = {
   logout() {
     this.setToken(null);
     this.setUser(null);
-    window.location.reload();
+    window.location.href = '/';
   },
 
   async request(endpoint, options = {}) {
@@ -48,21 +49,31 @@ const API = {
       delete headers['Content-Type']; // Let browser set multipart boundary
     }
 
-    const response = await fetch(`${this.baseUrl}${endpoint}`, {
-      ...options,
-      headers
-    });
+    let response;
+    try {
+      response = await fetch(`${this.baseUrl}${endpoint}`, {
+        ...options,
+        headers
+      });
+    } catch {
+      throw new Error('Unable to reach the server. Please check your connection and try again.');
+    }
 
-    const data = await response.json();
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      data = null;
+    }
 
     if (!response.ok) {
       if (response.status === 401 && !endpoint.includes('/auth/login')) {
         this.logout();
       }
-      throw new Error(data.error || 'Network request failed');
+      throw new Error((data && data.error) || `Request failed with status ${response.status}`);
     }
 
-    return data;
+    return data || {};
   },
 
   // Auth
@@ -85,8 +96,9 @@ const API = {
   },
 
   // Business
-  getBusinessProfile() {
-    return this.request('/business/profile');
+  getBusinessProfile(params = {}) {
+    const qs = new URLSearchParams(params).toString();
+    return this.request(`/business/profile?${qs}`);
   },
 
   updateBusinessProfile(payload) {
@@ -96,8 +108,9 @@ const API = {
     });
   },
 
-  getBusinessQrCode() {
-    return this.request('/business/qr-code');
+  getBusinessQrCode(params = {}) {
+    const qs = new URLSearchParams(params).toString();
+    return this.request(`/business/qr-code?${qs}`);
   },
 
   // Customers
@@ -148,8 +161,9 @@ const API = {
   },
 
   // Telemetry Analytics
-  getDashboardMetrics() {
-    return this.request('/analytics/dashboard');
+  getDashboardMetrics(params = {}) {
+    const qs = new URLSearchParams(params).toString();
+    return this.request(`/analytics/dashboard?${qs}`);
   },
 
   getPlatformAdminOverview() {

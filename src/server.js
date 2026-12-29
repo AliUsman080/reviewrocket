@@ -17,11 +17,23 @@ const server = app.listen(config.port, () => {
   console.log(`====================================================`);
 });
 
-// Graceful shutdown handling
-process.on('SIGTERM', () => {
-  console.log('SIGTERM signal received. Closing HTTP server...');
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${config.port} is already in use.`);
+    console.error('   Stop the other ReviewRocket/Node process or set a different PORT in .env.');
+    process.exit(1);
+  }
+  throw err;
+});
+
+// Graceful shutdown handling (SIGINT covers Ctrl+C on Windows)
+function shutdown(signal) {
+  console.log(`${signal} signal received. Closing HTTP server...`);
   server.close(() => {
     console.log('HTTP server closed.');
     process.exit(0);
   });
-});
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

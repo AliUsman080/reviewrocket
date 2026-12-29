@@ -3,7 +3,11 @@ const {
   calculateNPS,
   calculateConversionRate,
   extractFeedbackTags,
-  generateGoogleReviewUrl
+  isValidGooglePlaceId,
+  isValidGoogleReviewUrl,
+  generateGoogleReviewUrl,
+  resolveGoogleReviewUrl,
+  hasConfiguredGoogleReviewUrl
 } = require('../src/services/sentimentService');
 
 describe('Sentiment & Routing Service (Core Domain Logic)', () => {
@@ -119,16 +123,63 @@ describe('Sentiment & Routing Service (Core Domain Logic)', () => {
     });
   });
 
-  describe('generateGoogleReviewUrl()', () => {
+  describe('Google place ID & review URL helpers', () => {
+    test('recognises valid Place IDs and rejects names/URLs', () => {
+      expect(isValidGooglePlaceId('ChIJN1t_tDeuEmsRUsoyG83frY4')).toBe(true);
+      expect(isValidGooglePlaceId('Apex Auto Repair')).toBe(false);
+      expect(isValidGooglePlaceId('https://maps.google.com/?cid=123')).toBe(false);
+      expect(isValidGooglePlaceId('')).toBe(false);
+      expect(isValidGooglePlaceId(null)).toBe(false);
+    });
+
+    test('accepts official Google review links and rejects other domains', () => {
+      expect(isValidGoogleReviewUrl('https://g.page/r/abc123/review')).toBe(true);
+      expect(isValidGoogleReviewUrl('https://maps.app.goo.gl/abc123')).toBe(true);
+      expect(isValidGoogleReviewUrl('https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4')).toBe(true);
+      expect(isValidGoogleReviewUrl('https://www.google.com/maps/place/Apex+Auto')).toBe(true);
+      expect(isValidGoogleReviewUrl('https://example.com/review')).toBe(false);
+      expect(isValidGoogleReviewUrl('not-a-url')).toBe(false);
+    });
+
     test('builds valid Google Review link with Place ID', () => {
       const placeId = 'ChIJN1t_tDeuEmsRUsoyG83frY4';
       const url = generateGoogleReviewUrl(placeId);
       expect(url).toBe(`https://search.google.com/local/writereview?placeid=${placeId}`);
     });
 
-    test('provides safe default URL when placeId is empty', () => {
-      const url = generateGoogleReviewUrl(null);
-      expect(url).toBe('https://search.google.com/local/writereview');
+    test('falls back to Maps search when placeId is empty', () => {
+      const url = generateGoogleReviewUrl(null, { businessName: 'Apex Auto Repair' });
+      expect(url).toBe('https://www.google.com/maps/search/?api=1&query=Apex%20Auto%20Repair');
+    });
+
+    test('falls back to Maps search for invalid Place IDs', () => {
+      const url = generateGoogleReviewUrl('not-a-place-id', { businessName: 'NexaCloud', address: 'Austin, TX' });
+      expect(url).toContain('https://www.google.com/maps/search/?api=1&query=');
+      expect(url).toContain('NexaCloud');
+    });
+
+    test('resolveGoogleReviewUrl prefers saved official link, then Place ID, then search', () => {
+      expect(resolveGoogleReviewUrl({
+        google_review_url: 'https://g.page/r/abc123/review',
+        google_place_id: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
+        name: 'Apex'
+      })).toBe('https://g.page/r/abc123/review');
+
+      expect(resolveGoogleReviewUrl({
+        google_review_url: 'https://example.com/broken',
+        google_place_id: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
+        name: 'Apex'
+      })).toBe('https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4');
+
+      expect(resolveGoogleReviewUrl({ name: 'Apex Auto Repair' }))
+        .toBe('https://www.google.com/maps/search/?api=1&query=Apex%20Auto%20Repair');
+    });
+
+    test('hasConfiguredGoogleReviewUrl only returns true for usable configuration', () => {
+      expect(hasConfiguredGoogleReviewUrl({ google_place_id: 'ChIJN1t_tDeuEmsRUsoyG83frY4' })).toBe(true);
+      expect(hasConfiguredGoogleReviewUrl({ google_review_url: 'https://g.page/r/abc/review' })).toBe(true);
+      expect(hasConfiguredGoogleReviewUrl({ google_review_url: 'https://example.com/x' })).toBe(false);
+      expect(hasConfiguredGoogleReviewUrl({})).toBe(false);
     });
   });
 });

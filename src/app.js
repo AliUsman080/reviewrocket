@@ -41,6 +41,11 @@ app.get('/r/:token', (req, res) => {
   res.redirect(`/review.html?token=${req.params.token}`);
 });
 
+// Clean redirect to login view
+app.get('/login', (req, res) => {
+  res.redirect('/#login');
+});
+
 // Centralized Error Handling
 app.use('/api', notFoundHandler);
 app.use(errorHandler);

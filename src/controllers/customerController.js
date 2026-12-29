@@ -1,5 +1,6 @@
 /**
  * ReviewRocket Customer Management & Invite Dispatch Controller
+ * Supports Multi-Tenant Isolation & SuperAdmin Global View
  */
 
 const crypto = require('crypto');
@@ -14,26 +15,62 @@ function generateToken() {
 }
 
 /**
- * List Customers for Authenticated Business
+ * Normalize CSV row headers so Excel exports (BOM, spacing, casing,
+ * alternate column names) import reliably.
+ */
+function normalizeCsvRow(rawRow = {}) {
+  const normalized = {};
+
+  for (const [rawKey, rawValue] of Object.entries(rawRow)) {
+    const key = String(rawKey)
+      .replace(/^\uFEFF/, '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s_-]+/g, '');
+    const value = typeof rawValue === 'string' ? rawValue.trim() : rawValue;
+    normalized[key] = value;
+  }
+
+  return {
+    name: normalized.name || normalized.customername || normalized.customer || '',
+    phone: normalized.phone || normalized.mobile || normalized.phonenumber || '',
+    email: normalized.email || normalized.emailaddress || '',
+    service: normalized.service || normalized.servicerendered || normalized.servicevisit || '',
+    amount: normalized.amount || normalized.amountspent || normalized.total || '',
+    channel: normalized.channel || normalized.requestchannel || normalized.dispatchchannel || 'SMS'
+  };
+}
+
+/**
+ * List Customers for Authenticated Business or Platform SuperAdmin
  */
 function getCustomers(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const { search, status, limit = 50, offset = 0 } = req.query;
+    const isAdmin = req.user.role === 'ADMIN';
+    const filterBizId = req.query.business_id ? parseInt(req.query.business_id, 10) : null;
+    const businessId = (isAdmin && !filterBizId) ? null : (filterBizId || req.user.business_id);
+    const { search, status, limit = 100, offset = 0 } = req.query;
     const db = getDb();
 
     let query = `
-      SELECT c.*, r.rating, r.routed_to, r.sentiment_label, r.created_at as reviewed_at
+      SELECT c.*, b.name as business_name, b.slug as business_slug,
+             r.rating, r.routed_to, r.sentiment_label, r.created_at as reviewed_at
       FROM customers c
+      LEFT JOIN businesses b ON c.business_id = b.id
       LEFT JOIN reviews_and_feedback r ON c.id = r.customer_id
-      WHERE c.business_id = ?
+      WHERE 1=1
     `;
-    const params = [businessId];
+    const params = [];
+
+    if (businessId) {
+      query += ` AND c.business_id = ?`;
+      params.push(businessId);
+    }
 
     if (search) {
-      query += ` AND (c.name LIKE ? OR c.phone LIKE ? OR c.email LIKE ? OR c.service_rendered LIKE ?)`;
+      query += ` AND (c.name LIKE ? OR c.phone LIKE ? OR c.email LIKE ? OR c.service_rendered LIKE ? OR b.name LIKE ?)`;
       const term = `%${search}%`;
-      params.push(term, term, term, term);
+      params.push(term, term, term, term, term);
     }
 
     if (status) {
@@ -46,7 +83,13 @@ function getCustomers(req, res, next) {
 
     const customers = db.prepare(query).all(...params);
 
-    const totalCount = db.prepare('SELECT COUNT(*) as count FROM customers WHERE business_id = ?').get(businessId).count;
+    let countQuery = 'SELECT COUNT(*) as count FROM customers WHERE 1=1';
+    const countParams = [];
+    if (businessId) {
+      countQuery += ' AND business_id = ?';
+      countParams.push(businessId);
+    }
+    const totalCount = db.prepare(countQuery).get(...countParams).count;
 
     res.json({
       success: true,
@@ -62,57 +105,71 @@ function getCustomers(req, res, next) {
 }
 
 /**
- * Create Single Customer and Dispatch Invite
+ * Create Customer and Dispatch Review Invite
  */
 async function createCustomer(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const { name, phone, email, service_rendered, amount_spent, request_channel = 'SMS' } = req.body;
+    const isAdmin = req.user.role === 'ADMIN';
     const db = getDb();
 
-    const business = db.prepare('SELECT * FROM businesses WHERE id = ?').get(businessId);
-    if (!business) {
-      return res.status(404).json({ success: false, error: 'Business not found' });
+    let businessId = req.user.business_id;
+    if (isAdmin) {
+      businessId = req.body.business_id || req.user.business_id;
+      if (!businessId) {
+        const firstBiz = db.prepare('SELECT id FROM businesses ORDER BY id ASC LIMIT 1').get();
+        businessId = firstBiz ? firstBiz.id : null;
+      }
     }
 
-    const inviteToken = generateToken();
-    const inviteUrl = `${config.appUrl}/review.html?token=${inviteToken}`;
+    if (!businessId) {
+      return res.status(400).json({ success: false, error: 'A valid business tenant must be selected' });
+    }
 
-    const insertCustomer = db.transaction(() => {
-      const stmt = db.prepare(`
-        INSERT INTO customers (business_id, name, phone, email, service_rendered, amount_spent, status, invite_token, request_channel)
-        VALUES (?, ?, ?, ?, ?, ?, 'SENT', ?, ?)
-      `);
-      const result = stmt.run(
-        businessId,
-        name,
-        phone || null,
-        email || null,
-        service_rendered || 'General Service',
-        parseFloat(amount_spent) || 0.0,
-        inviteToken,
-        request_channel
-      );
-      const customerId = result.lastInsertRowid;
+    const { name, phone, email, service_rendered, amount_spent, request_channel = 'SMS' } = req.body;
+    const token = generateToken();
 
-      // Log review request record
-      db.prepare(`
-        INSERT INTO review_requests (business_id, customer_id, token, channel, status)
-        VALUES (?, ?, ?, ?, 'SENT')
-      `).run(businessId, customerId, inviteToken, request_channel);
+    const business = db.prepare(`
+      SELECT id, name, slug, custom_sms_template, custom_email_template, google_place_id, google_review_url
+      FROM businesses WHERE id = ?
+    `).get(businessId);
 
-      // Log analytics event
-      db.prepare(`
-        INSERT INTO analytics_events (business_id, event_type, metadata)
-        VALUES (?, 'INVITE_SENT', ?)
-      `).run(businessId, JSON.stringify({ customerId, channel: request_channel, service: service_rendered }));
+    if (!business) {
+      return res.status(404).json({ success: false, error: 'Target business tenant not found' });
+    }
 
-      return { customerId, inviteToken };
-    });
+    // Insert customer record
+    const insertCust = db.prepare(`
+      INSERT INTO customers (business_id, name, phone, email, service_rendered, amount_spent, status, invite_token, request_channel)
+      VALUES (?, ?, ?, ?, ?, ?, 'SENT', ?, ?)
+    `);
 
-    const { customerId } = insertCustomer();
+    const result = insertCust.run(
+      businessId,
+      name,
+      phone || null,
+      email || null,
+      service_rendered || 'General Visit',
+      amount_spent ? parseFloat(amount_spent) : 0.0,
+      token,
+      request_channel
+    );
 
-    // Dispatch message asynchronously
+    const customerId = result.lastInsertRowid;
+
+    // Record review request
+    db.prepare(`
+      INSERT INTO review_requests (business_id, customer_id, token, channel, status)
+      VALUES (?, ?, ?, ?, 'SENT')
+    `).run(businessId, customerId, token, request_channel);
+
+    // Record analytics event
+    db.prepare(`
+      INSERT INTO analytics_events (business_id, event_type, metadata)
+      VALUES (?, 'INVITE_SENT', ?)
+    `).run(businessId, JSON.stringify({ customerId, channel: request_channel, token }));
+
+    // Dispatch automated notification (SMS/Email/WhatsApp)
+    const inviteUrl = `${config.appUrl}/review.html?token=${token}`;
     const dispatchResult = await dispatchReviewInvite({
       customer: { name, phone, email, service_rendered },
       business,
@@ -126,12 +183,10 @@ async function createCustomer(req, res, next) {
       customer: {
         id: customerId,
         name,
-        phone,
-        email,
         service_rendered,
-        inviteToken,
+        inviteToken: token,
         inviteUrl,
-        dispatchResult
+        dispatchStatus: dispatchResult.status
       }
     });
   } catch (err) {
@@ -140,130 +195,54 @@ async function createCustomer(req, res, next) {
 }
 
 /**
- * Batch Upload Customers via CSV
- */
-async function batchUploadCsv(req, res, next) {
-  try {
-    if (!req.file) {
-      return res.status(400).json({ success: false, error: 'Please upload a CSV file' });
-    }
-
-    const businessId = req.user.business_id;
-    const db = getDb();
-    const business = db.prepare('SELECT * FROM businesses WHERE id = ?').get(businessId);
-
-    const rows = [];
-    const filePath = req.file.path;
-
-    fs.createReadStream(filePath)
-      .pipe(csv())
-      .on('data', (data) => rows.push(data))
-      .on('end', async () => {
-        try {
-          fs.unlinkSync(filePath); // Clean temporary upload file
-
-          let createdCount = 0;
-          const insertedCustomers = [];
-
-          const insertBatch = db.transaction((records) => {
-            for (const row of records) {
-              const name = row.Name || row.name || row.customer_name;
-              if (!name) continue;
-
-              const phone = row.Phone || row.phone || row.mobile || null;
-              const email = row.Email || row.email || null;
-              const service = row.Service || row.service || row.service_rendered || 'Completed Service';
-              const amount = parseFloat(row.Amount || row.amount || 0.0) || 0.0;
-              const channel = (row.Channel || row.channel || (phone ? 'SMS' : 'EMAIL')).toUpperCase();
-              const inviteToken = generateToken();
-
-              const resCust = db.prepare(`
-                INSERT INTO customers (business_id, name, phone, email, service_rendered, amount_spent, status, invite_token, request_channel)
-                VALUES (?, ?, ?, ?, ?, ?, 'SENT', ?, ?)
-              `).run(businessId, name, phone, email, service, amount, inviteToken, channel);
-
-              const customerId = resCust.lastInsertRowid;
-
-              db.prepare(`
-                INSERT INTO review_requests (business_id, customer_id, token, channel, status)
-                VALUES (?, ?, ?, ?, 'SENT')
-              `).run(businessId, customerId, inviteToken, channel);
-
-              createdCount++;
-              insertedCustomers.push({
-                name,
-                phone,
-                email,
-                service,
-                channel,
-                inviteUrl: `${config.appUrl}/review.html?token=${inviteToken}`
-              });
-            }
-          });
-
-          insertBatch(rows);
-
-          // Dispatch notifications in background simulation
-          for (const item of insertedCustomers) {
-            dispatchReviewInvite({
-              customer: item,
-              business,
-              inviteUrl: item.inviteUrl,
-              channel: item.channel
-            }).catch(e => console.error('Batch dispatch err:', e.message));
-          }
-
-          res.json({
-            success: true,
-            message: `Successfully processed ${createdCount} customers and queued review invites`,
-            createdCount
-          });
-        } catch (innerErr) {
-          next(innerErr);
-        }
-      })
-      .on('error', (csvErr) => {
-        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-        next(csvErr);
-      });
-  } catch (err) {
-    next(err);
-  }
-}
-
-/**
- * Resend Review Invite to an existing customer
+ * Resend Review Invite to Customer
  */
 async function resendInvite(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const customerId = req.params.id;
+    const isAdmin = req.user.role === 'ADMIN';
+    const customerId = parseInt(req.params.id, 10);
     const db = getDb();
 
-    const customer = db.prepare('SELECT * FROM customers WHERE id = ? AND business_id = ?').get(customerId, businessId);
-    if (!customer) {
-      return res.status(404).json({ success: false, error: 'Customer not found' });
+    let query = `
+      SELECT c.*, b.name as business_name, b.custom_sms_template, b.custom_email_template, b.google_place_id
+      FROM customers c
+      JOIN businesses b ON c.business_id = b.id
+      WHERE c.id = ?
+    `;
+    const params = [customerId];
+    if (!isAdmin) {
+      query += ` AND c.business_id = ?`;
+      params.push(req.user.business_id);
     }
 
-    const business = db.prepare('SELECT * FROM businesses WHERE id = ?').get(businessId);
+    const customer = db.prepare(query).get(...params);
+
+    if (!customer) {
+      return res.status(404).json({ success: false, error: 'Customer not found or unauthorized' });
+    }
+
     const inviteUrl = `${config.appUrl}/review.html?token=${customer.invite_token}`;
 
     const dispatchResult = await dispatchReviewInvite({
       customer,
-      business,
+      business: {
+        name: customer.business_name,
+        custom_sms_template: customer.custom_sms_template,
+        custom_email_template: customer.custom_email_template,
+        google_place_id: customer.google_place_id
+      },
       inviteUrl,
-      channel: customer.request_channel
+      channel: customer.request_channel || 'SMS'
     });
 
     db.prepare(`
-      UPDATE review_requests
-      SET status = 'SENT', sent_at = CURRENT_TIMESTAMP, channel = ?
-      WHERE customer_id = ?
-    `).run(customer.request_channel, customer.id);
+      INSERT INTO analytics_events (business_id, event_type, metadata)
+      VALUES (?, 'INVITE_RESENT', ?)
+    `).run(customer.business_id, JSON.stringify({ customerId: customer.id, token: customer.invite_token }));
 
     res.json({
       success: true,
-      message: `Invite re-dispatched to ${customer.name}`,
+      message: `Review invite re-dispatched to ${customer.name}`,
       dispatchResult
     });
   } catch (err) {
@@ -272,20 +251,144 @@ async function resendInvite(req, res, next) {
 }
 
 /**
- * Delete customer
+ * Delete Customer Record
  */
 function deleteCustomer(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const customerId = req.params.id;
+    const isAdmin = req.user.role === 'ADMIN';
+    const customerId = parseInt(req.params.id, 10);
     const db = getDb();
 
-    const result = db.prepare('DELETE FROM customers WHERE id = ? AND business_id = ?').run(customerId, businessId);
-    if (result.changes === 0) {
-      return res.status(404).json({ success: false, error: 'Customer not found' });
+    let deleteQuery = 'DELETE FROM customers WHERE id = ?';
+    const params = [customerId];
+    if (!isAdmin) {
+      deleteQuery += ' AND business_id = ?';
+      params.push(req.user.business_id);
     }
 
-    res.json({ success: true, message: 'Customer deleted successfully' });
+    const result = db.prepare(deleteQuery).run(...params);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ success: false, error: 'Customer record not found or unauthorized' });
+    }
+
+    res.json({ success: true, message: 'Customer record deleted successfully' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/**
+ * Batch CSV Customer Upload & Automated Invite Queue
+ */
+function batchUploadCsv(req, res, next) {
+  try {
+    const isAdmin = req.user.role === 'ADMIN';
+    const db = getDb();
+
+    let businessId = req.user.business_id;
+    if (isAdmin) {
+      businessId = req.body.business_id ? parseInt(req.body.business_id, 10) : req.user.business_id;
+      if (!businessId) {
+        const firstBiz = db.prepare('SELECT id FROM businesses ORDER BY id ASC LIMIT 1').get();
+        businessId = firstBiz ? firstBiz.id : null;
+      }
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: 'CSV file is required' });
+    }
+
+    const filePath = req.file.path;
+    const cleanupUpload = () => {
+      try {
+        fs.unlinkSync(filePath);
+      } catch {
+        // Already removed
+      }
+    };
+
+    const business = db.prepare(`SELECT * FROM businesses WHERE id = ?`).get(businessId);
+    if (!business) {
+      cleanupUpload();
+      return res.status(404).json({ success: false, error: 'Business not found' });
+    }
+
+    const results = [];
+
+    fs.createReadStream(filePath)
+      .pipe(csv())
+      .on('data', (data) => results.push(data))
+      .on('end', async () => {
+        try {
+          cleanupUpload(); // Cleanup uploaded temp file
+
+          let processed = 0;
+          let failed = 0;
+
+          const insertCust = db.prepare(`
+            INSERT INTO customers (business_id, name, phone, email, service_rendered, amount_spent, status, invite_token, request_channel)
+            VALUES (?, ?, ?, ?, ?, ?, 'SENT', ?, ?)
+          `);
+
+          const insertReq = db.prepare(`
+            INSERT INTO review_requests (business_id, customer_id, token, channel, status)
+            VALUES (?, ?, ?, ?, 'SENT')
+          `);
+
+          const insertEvent = db.prepare(`
+            INSERT INTO analytics_events (business_id, event_type, metadata)
+            VALUES (?, 'INVITE_SENT', ?)
+          `);
+
+          for (const rawRow of results) {
+            const row = normalizeCsvRow(rawRow);
+            const name = row.name;
+            if (!name) {
+              failed++;
+              continue;
+            }
+
+            const phone = row.phone || null;
+            const email = row.email || null;
+            const service = row.service || 'Service Visit';
+            const amount = parseFloat(row.amount || '0') || 0.0;
+            const channel = (row.channel || 'SMS').toUpperCase();
+            const token = generateToken();
+
+            const cRes = insertCust.run(businessId, name, phone, email, service, amount, token, channel);
+            const customerId = cRes.lastInsertRowid;
+
+            insertReq.run(businessId, customerId, token, channel);
+            insertEvent.run(businessId, JSON.stringify({ customerId, channel, batch: true }));
+
+            // Dispatch invite asynchronously
+            const inviteUrl = `${config.appUrl}/review.html?token=${token}`;
+            dispatchReviewInvite({
+              customer: { name, phone, email, service_rendered: service },
+              business,
+              inviteUrl,
+              channel
+            }).catch(e => console.error('Batch invite dispatch error:', e));
+
+            processed++;
+          }
+
+          res.json({
+            success: true,
+            message: `Batch upload complete! Processed ${processed} customers, ${failed} skipped.`,
+            processedCount: processed,
+            failedCount: failed
+          });
+        } catch (innerErr) {
+          cleanupUpload();
+          next(innerErr);
+        }
+      })
+      .on('error', (err) => {
+        cleanupUpload();
+        next(err);
+      });
   } catch (err) {
     next(err);
   }
@@ -294,7 +397,7 @@ function deleteCustomer(req, res, next) {
 module.exports = {
   getCustomers,
   createCustomer,
-  batchUploadCsv,
   resendInvite,
-  deleteCustomer
+  deleteCustomer,
+  batchUploadCsv
 };

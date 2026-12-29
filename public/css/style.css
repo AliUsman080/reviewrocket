@@ -1,93 +1,229 @@
-/* ReviewRocket - Executive Blue, Navy & Gold Design System */
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+/* =========================================================================
+   ReviewRocket — "Paper & Ink" Light Theme
+   Warm ivory canvas, letterpress ink, rocket red accents, editorial serif.
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-  --navy: #0a1e3c;
-  --navy-dark: #071630;
-  --blue: #004a97;
-  --blue-hover: #003366;
-  --blue-light: #e8f1fb;
-  --gold: #c9a227;
-  --gold-hover: #b08f1e;
-  --gold-light: #fef9e7;
-  --emerald: #10b981;
-  --rose: #ef4444;
-  --amber: #f59e0b;
-  --bg: #f4f7fb;
-  --card: #ffffff;
-  --border: #e2e8f0;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
+  /* Canvas */
+  --paper: #f7f2e8;
+  --paper-deep: #f1eadb;
+  --paper-tint: #fbf7ef;
+  --surface: #ffffff;
+
+  /* Ink */
+  --ink: #14212e;
+  --ink-navy: #0e2a47;
+  --ink-soft: #3a4a58;
+  --muted: #6e7b86;
+
+  /* Hairlines */
+  --line: #e4dacb;
+  --line-strong: #d3c6b2;
+
+  /* Brand accents */
+  --brand-red: #d8262c;
+  --brand-red-hover: #b91e23;
+  --brand-red-soft: #fbebea;
+  --brand-red-border: #f3cfcd;
+  --brand-navy: #0e2a47;
+  --brand-navy-dark: #091d33;
+  --brand-navy-tint: #edf2f7;
+
+  --green: #1f6f5c;
+  --green-soft: #eaf3ef;
+  --green-border: #cfe3da;
+  --gold: #b47a20;
+  --gold-soft: #fbf2df;
+  --gold-border: #eeddb9;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
-  --shadow-subtle: 0 4px 20px -2px rgba(10, 30, 60, 0.06);
-  --shadow-elevated: 0 12px 30px -4px rgba(10, 30, 60, 0.12);
+  --radius-xl: 22px;
+
+  --shadow-subtle: 0 1px 2px rgba(20, 33, 46, 0.05), 0 6px 18px -14px rgba(20, 33, 46, 0.18);
+  --shadow-elevated: 0 2px 4px rgba(20, 33, 46, 0.05), 0 18px 40px -26px rgba(20, 33, 46, 0.32);
+  --shadow-brand-red: 0 2px 0 var(--brand-red-hover), 0 12px 26px -14px rgba(216, 38, 44, 0.55);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-  background-color: var(--bg);
-  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle paper grain overlay — the signature texture of the theme */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.045'/></svg>");
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: 'Barlow', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Fraunces', 'Georgia', serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
 }
 
 .mono {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Custom Scrollbars */
+/* -------------------------------------------------------------------------
+   EDITORIAL PRIMITIVES
+   ------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+}
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--brand-red);
+  display: inline-block;
+}
+
+.serif-italic {
+  font-style: italic;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.marked {
+  background-image: linear-gradient(transparent 64%, rgba(216, 38, 44, 0.16) 64%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 2px;
+}
+
+.dotted-rule {
+  border: 0;
+  border-top: 2px dotted var(--line-strong);
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid var(--brand-red);
+  color: var(--brand-red);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.paper-bg {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(900px 420px at 88% -12%, rgba(216, 38, 44, 0.07), transparent 62%),
+    radial-gradient(760px 400px at -8% 24%, rgba(14, 42, 71, 0.05), transparent 60%);
+}
+
+.hairline {
+  border: 1px solid var(--line);
+}
+
+/* Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--line-strong);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #b9a98f;
 }
 
 /* -------------------------------------------------------------------------
-   TICKER COMPONENT (Live Reputation Metrics Bar)
+   BRAND LOGO FRAMING
+   ------------------------------------------------------------------------- */
+.brand-logo-frame {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 6px;
+  box-shadow: 0 1px 2px rgba(20, 33, 46, 0.08);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.brand-logo-frame:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -14px rgba(20, 33, 46, 0.35);
+}
+.brand-logo-img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* -------------------------------------------------------------------------
+   LIVE TICKER — light editorial strip
    ------------------------------------------------------------------------- */
 .ticker-bar {
-  background: var(--navy-dark);
-  color: #c7d4e8;
+  background: var(--paper-tint);
+  color: var(--ink-soft);
   font-size: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--line);
   overflow: hidden;
   position: relative;
-  z-index: 40;
+  z-index: 41;
 }
 .ticker-inner {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 16px;
+  padding: 7px 18px;
 }
 .ticker-badge {
-  background: var(--gold);
-  color: #1a1300;
-  font-family: 'Barlow', sans-serif;
-  font-weight: 800;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  padding: 2px 8px;
-  border-radius: 4px;
+  background: var(--brand-red);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 5px;
   text-transform: uppercase;
   flex-shrink: 0;
+  box-shadow: 0 1px 0 var(--brand-red-hover);
 }
 .ticker-wrap {
   overflow: hidden;
@@ -96,18 +232,26 @@ h1, h2, h3, h4, .font-heading {
 .ticker-track {
   display: inline-block;
   white-space: nowrap;
-  animation: ticker-slide 36s linear infinite;
-  font-size: 12.5px;
+  animation: ticker-slide 38s linear infinite;
+  font-size: 12px;
 }
 .ticker-track span {
   margin-right: 48px;
 }
 .ticker-track b {
-  color: #60a5fa;
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
+}
+.ticker-track .red-text {
+  color: var(--brand-red);
+  font-weight: 700;
 }
 .ticker-track .gold-text {
   color: var(--gold);
+  font-weight: 700;
+}
+.ticker-track .emerald-text {
+  color: var(--green);
   font-weight: 700;
 }
 @keyframes ticker-slide {
@@ -119,11 +263,11 @@ h1, h2, h3, h4, .font-heading {
 }
 
 /* -------------------------------------------------------------------------
-   CARD & MICRO-INTERACTION POLISH
+   CARDS
    ------------------------------------------------------------------------- */
 .theme-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-subtle);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -131,59 +275,291 @@ h1, h2, h3, h4, .font-heading {
 .theme-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-elevated);
-  border-color: #cbd5e1;
+  border-color: var(--line-strong);
 }
 
-/* Gold Accent Header Card */
+.theme-card-red {
+  border-top: 3px solid var(--brand-red);
+}
+.theme-card-navy {
+  border-top: 3px solid var(--ink-navy);
+}
+.theme-card-emerald {
+  border-top: 3px solid var(--green);
+}
 .theme-card-gold {
   border-top: 3px solid var(--gold);
 }
-.theme-card-blue {
-  border-top: 3px solid var(--blue);
+
+/* Hero showcase stack */
+.hero-stack {
+  position: relative;
+  padding: 14px 6px;
+}
+.hero-card-under {
+  position: absolute;
+  inset: 34px -4px 34px 26px;
+  transform: rotate(2.4deg);
+  background: var(--paper-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+}
+.hero-card-main {
+  position: relative;
+  transform: rotate(-1.2deg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 60px -36px rgba(20, 33, 46, 0.45);
+  transition: transform 0.3s ease;
+}
+.hero-card-main:hover {
+  transform: rotate(0deg) translateY(-3px);
 }
 
-/* Star rating pulse */
+/* -------------------------------------------------------------------------
+   BADGES
+   ------------------------------------------------------------------------- */
+.badge-promoter {
+  background-color: var(--green-soft);
+  color: #145242;
+  border: 1px solid var(--green-border);
+  font-weight: 700;
+}
+.badge-detractor {
+  background-color: var(--brand-red-soft);
+  color: #991b1b;
+  border: 1px solid var(--brand-red-border);
+  font-weight: 700;
+}
+.badge-passive {
+  background-color: var(--gold-soft);
+  color: #7c4a0a;
+  border: 1px solid var(--gold-border);
+  font-weight: 700;
+}
+.badge-brand-red {
+  background-color: var(--brand-red-soft);
+  color: var(--brand-red);
+  border: 1px solid var(--brand-red-border);
+  font-weight: 700;
+}
+.badge-brand-navy {
+  background-color: var(--brand-navy-tint);
+  color: var(--brand-navy);
+  border: 1px solid #d7e1eb;
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------------------
+   BUTTONS
+   ------------------------------------------------------------------------- */
+.btn-rocket-primary {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-weight: 800;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  box-shadow: var(--shadow-brand-red);
+}
+.btn-rocket-primary:hover {
+  background-color: var(--brand-red-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--brand-red-hover), 0 16px 30px -14px rgba(216, 38, 44, 0.55);
+}
+.btn-rocket-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--brand-red-hover);
+}
+
+.btn-navy-secondary {
+  background-color: var(--ink);
+  color: #f7f3ea;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 0 #000000;
+}
+.btn-navy-secondary:hover {
+  background-color: #0b1620;
+  transform: translateY(-1px);
+}
+
+.btn-outline-ink {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+.btn-outline-ink:hover {
+  border-color: var(--ink);
+  background: var(--paper-tint);
+  transform: translateY(-1px);
+}
+
+.link-red {
+  color: var(--brand-red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(216, 38, 44, 0.35);
+  transition: text-decoration-color 0.15s ease;
+}
+.link-red:hover {
+  text-decoration-color: var(--brand-red);
+}
+
+/* Demo tenant chips */
+.demo-chip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+.demo-chip:hover {
+  border-color: var(--brand-red);
+  background: var(--brand-red-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px -14px rgba(216, 38, 44, 0.45);
+}
+
+/* Vertical accordion-ish editorial rows */
+.editorial-row {
+  transition: background-color 0.2s ease;
+}
+.editorial-row:hover {
+  background: var(--paper-tint);
+}
+
+/* Feature cell */
+.feature-cell {
+  position: relative;
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-cell:hover {
+  background: var(--paper-tint);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+.feature-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* Quotes */
+.quote-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px 24px;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.quote-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+}
+.quote-mark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 64px;
+  line-height: 0.6;
+  color: var(--brand-red);
+  opacity: 0.22;
+}
+
+/* Pricing */
+.price-figure {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.plan-featured {
+  border: 1.5px solid var(--brand-red);
+  box-shadow: 6px 6px 0 rgba(216, 38, 44, 0.12);
+}
+.plan-featured:hover {
+  box-shadow: 8px 9px 0 rgba(216, 38, 44, 0.16);
+}
+
+/* -------------------------------------------------------------------------
+   DASHBOARD / APP SHELL (light edition)
+   ------------------------------------------------------------------------- */
+.nav-btn {
+  color: var(--ink-soft);
+  transition: all 0.16s ease;
+}
+.nav-btn:hover {
+  color: var(--ink);
+  background-color: rgba(216, 38, 44, 0.07);
+}
+.nav-btn.nav-btn-active {
+  background-color: var(--brand-red) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 0 var(--brand-red-hover), 0 10px 20px -12px rgba(216, 38, 44, 0.5);
+}
+.nav-btn.nav-btn-active i {
+  color: #ffffff !important;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+}
+
+.glass-dark {
+  background: rgba(20, 33, 46, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Tables */
+table thead th {
+  letter-spacing: 0.05em;
+  color: #55616b;
+}
+table tbody tr {
+  transition: background-color 0.15s ease;
+}
+table tbody tr:hover {
+  background-color: var(--paper-tint);
+}
+
+/* Star rating widget */
 .star-btn {
   transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.15s ease;
 }
 .star-btn:hover {
-  transform: scale(1.3);
+  transform: scale(1.28);
 }
 
-/* Custom Badges */
-.badge-promoter {
-  background-color: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.badge-detractor {
-  background-color: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-.badge-passive {
-  background-color: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fde68a;
-}
-
-/* Glassmorphism accents */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(10, 30, 60, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
 }
 
 /* Print styles for QR counter standee */
 @media print {
+  body::after {
+    display: none;
+  }
   body * {
     visibility: hidden;
   }
@@ -198,6 +574,6 @@ h1, h2, h3, h4, .font-heading {
     margin: 0;
     padding: 2.5rem;
     box-shadow: none;
-    border: 2px solid #000;
+    border: 3px solid var(--ink);
   }
 }

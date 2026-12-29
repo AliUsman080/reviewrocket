@@ -1,336 +1,1084 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReviewRocket – Automated Google Maps Review Booster & Reputation Shield</title>
+  <meta name="description" content="ReviewRocket — turn happy customers into five-star Google reviews and route unhappy feedback privately. An automated reputation engine for local businesses.">
+  <meta name="theme-color" content="#F7F2E8">
+  <title>ReviewRocket — The Calm Reputation Engine for Local Business</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-900">
+<body class="bg-[#F7F2E8] text-[#14212E] min-h-screen flex flex-col selection:bg-[#D8262C] selection:text-white">
 
-  <!-- Live Reputation Engine Ticker Bar -->
-  <div class="ticker-bar">
+  <!-- ======================================================================= -->
+  <!-- LIVE METRICS TICKER — light editorial strip                             -->
+  <!-- ======================================================================= -->
+  <div id="tickerBar" class="ticker-bar">
     <div class="ticker-inner">
-      <span class="ticker-badge">LIVE ENGINE</span>
+      <span class="ticker-badge flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+        LIVE
+      </span>
       <div class="ticker-wrap">
         <div class="ticker-track">
-          <span><b class="gold-text">⭐ 4.9/5</b> Global Tenant Rating Average</span>
-          <span><b>🛡️ 100%</b> Negative Friction Interception (Zero Unshielded Google 1★ Leaks)</span>
-          <span><b>🚀 1,480+</b> Total 5★ Reviews Boosted to Google Maps Local 3-Pack</span>
-          <span><b>Finonra Finance:</b> 5.0★ (24 Reviews Boosted • +48 NPS)</span>
-          <span><b>Apex Auto Repair:</b> 4.9★ (38 Reviews Boosted • +40 NPS)</span>
-          <span><b>BrightSmile Dental:</b> 4.9★ (45 Reviews Boosted • +42 NPS)</span>
-          <span><b>NexaCloud Tech:</b> 4.8★ (19 Reviews Boosted • +36 NPS)</span>
-          <span><b>Urban Vogue Spa:</b> 5.0★ (14 Reviews Boosted • +50 NPS)</span>
-          <span><b class="gold-text">⭐ 4.9/5</b> Global Tenant Rating Average</span>
-          <span><b>🛡️ 100%</b> Negative Friction Interception</span>
-          <span><b>🚀 1,480+</b> Total 5★ Reviews Boosted</span>
+          <span><b class="gold-text">★ 4.9 / 5</b> Global tenant rating average</span>
+          <span><b class="red-text">0 leaks</b> Every negative response intercepted privately</span>
+          <span><b class="emerald-text">1,480+</b> Five-star reviews boosted to Google Maps</span>
+          <span><b>Finonra Wealth</b> 5.0★ · 24 boosted · +48 NPS</span>
+          <span><b>Apex Auto Repair</b> 4.9★ · 38 boosted · +40 NPS</span>
+          <span><b>BrightSmile Dental</b> 4.9★ · 45 boosted · +42 NPS</span>
+          <span><b>NexaCloud</b> 4.8★ · 19 boosted · +36 NPS</span>
+          <span><b>Urban Vogue Spa</b> 5.0★ · 14 boosted · +50 NPS</span>
+          <span><b class="gold-text">★ 4.9 / 5</b> Global tenant rating average</span>
+          <span><b class="red-text">0 leaks</b> Private friction interception</span>
+          <span><b class="emerald-text">1,480+</b> Five-star reviews boosted</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed top-12 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+  <div id="toastContainer" class="fixed top-12 right-6 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <!-- ========================================================================= -->
-  <!-- AUTHENTICATION VIEW (LOGIN & SIGNUP)                                      -->
-  <!-- ========================================================================= -->
-  <div id="authContainer" class="min-h-[calc(100vh-32px)] flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white relative overflow-hidden">
-    <!-- Ambient glow decorative blobs -->
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- ======================================================================= -->
+  <!-- 1. LANDING PAGE                                                          -->
+  <!-- ======================================================================= -->
+  <div id="landingContainer" class="flex flex-col min-h-screen">
 
-    <div class="w-full max-w-lg relative z-10 my-8">
-      <!-- Logo & Branding -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-blue-700 to-amber-500 text-white shadow-2xl shadow-blue-500/30 mb-3 border border-white/20">
-          <i data-lucide="rocket" class="w-8 h-8"></i>
+    <!-- Landing Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-[#FBF7EF]/90 backdrop-blur-md border-b border-[#E4DACB]">
+      <div class="max-w-7xl mx-auto px-6 h-[76px] flex items-center justify-between gap-4">
+        <a href="/" onclick="showLanding(); return false;" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-white p-1 border border-[#E4DACB] shadow-sm flex items-center justify-center transform group-hover:-rotate-3 transition">
+            <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <div class="text-[17px] font-extrabold tracking-tight text-[#14212E] leading-tight">
+              Review<span class="text-[#D8262C]">Rocket</span>
+            </div>
+            <div class="text-[9px] text-[#8A8377] font-bold tracking-[0.18em] uppercase">
+              Reputation Studio
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-[12.5px] font-semibold text-[#4B5A66]">
+          <a href="#how-it-works" class="hover:text-[#14212E] transition">How it works</a>
+          <a href="#simulator" class="hover:text-[#D8262C] transition flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D8262C]"></span> Live simulator
+          </a>
+          <a href="#features" class="hover:text-[#14212E] transition">Features</a>
+          <a href="#proof" class="hover:text-[#14212E] transition">Case studies</a>
+          <a href="#pricing" class="hover:text-[#14212E] transition">Pricing</a>
+          <a href="#academic" class="hover:text-[#14212E] transition flex items-center gap-1.5">
+            <img src="/images/ptut-logo.png" alt="PTUT" class="h-4 w-4 object-contain rounded-full bg-white border border-[#E4DACB] p-0.5">
+            PTUT Capstone
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a href="/review.html?slug=apex-auto-repair" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[11.5px] font-bold text-[#4B5A66] bg-white border border-[#E4DACB] hover:border-[#D3C6B2] transition">
+            <span>Demo funnel</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#D8262C]"></i>
+          </a>
+          <button type="button" onclick="showLogin()" class="px-3.5 py-2 rounded-lg text-[12px] font-bold text-[#14212E] hover:bg-white border border-transparent hover:border-[#E4DACB] transition">
+            Sign in
+          </button>
+          <button type="button" onclick="showLogin()" class="px-4 py-2.5 btn-rocket-primary rounded-lg text-[12px] font-extrabold flex items-center gap-2">
+            <span>Open workstation</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
-        <h1 class="text-3xl font-black tracking-tight text-white font-heading">
-          Review<span class="text-amber-400">Rocket</span>
-        </h1>
-        <p class="text-blue-200 text-xs mt-1.5 font-medium tracking-wide">
-          Automated Google Maps Review Booster & Sentiment Shield
+      </div>
+    </header>
+
+    <!-- ============================= HERO ============================= -->
+    <section class="paper-bg relative overflow-hidden border-b border-[#E4DACB]">
+      <div class="max-w-7xl mx-auto px-6 pt-14 pb-16 lg:pt-24 lg:pb-24 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center relative z-10">
+        <div class="lg:col-span-7">
+          <span class="eyebrow">Google Maps reputation engine</span>
+
+          <h1 class="mt-6 font-heading text-[40px] leading-[1.04] sm:text-5xl xl:text-[60px] text-[#14212E]">
+            Happy customers become
+            <span class="italic text-[#D8262C]">five stars.</span>
+            <span class="block">The rest stays private.</span>
+          </h1>
+
+          <p class="mt-6 text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#4B5A66] max-w-xl">
+            ReviewRocket turns your checkout counter into a quiet review engine. It invites customers by SMS, WhatsApp or email, drafts their words with Gemini, and catches unhappy feedback privately — before it ever reaches Google Maps.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="showLogin()" class="px-6 py-3.5 btn-rocket-primary rounded-xl text-[13px] font-extrabold flex items-center gap-2">
+              <i data-lucide="rocket" class="w-4 h-4"></i>
+              <span>Open the workstation</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <a href="/review.html?slug=apex-auto-repair" target="_blank" class="px-5 py-3.5 btn-outline-ink rounded-xl text-[13px] flex items-center gap-2">
+              <i data-lucide="smartphone" class="w-4 h-4 text-[#D8262C]"></i>
+              <span>Try the customer demo</span>
+            </a>
+          </div>
+
+          <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11.5px] font-semibold text-[#5C6B77]">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="star" class="w-3.5 h-3.5 text-[#B47A20] fill-[#B47A20]"></i>
+              4.9 average tenant rating
+            </span>
+            <span class="hidden sm:block w-px h-3.5 bg-[#D3C6B2]"></span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1F6F5C]"></i>
+              100% friction interception
+            </span>
+            <span class="hidden sm:block w-px h-3.5 bg-[#D3C6B2]"></span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="messages-square" class="w-3.5 h-3.5 text-[#14212E]"></i>
+              1,480+ reviews boosted
+            </span>
+          </div>
+        </div>
+
+        <!-- Editorial routing card -->
+        <div class="lg:col-span-5">
+          <div class="hero-stack max-w-[420px] mx-auto">
+            <div class="hero-card-under" aria-hidden="true"></div>
+            <div class="hero-card-main p-5 sm:p-6">
+              <div class="flex items-center justify-between pb-4 border-b border-[#EFE8DA]">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-white border border-[#E4DACB] p-1 flex items-center justify-center">
+                    <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="w-full h-full object-contain">
+                  </div>
+                  <div>
+                    <div class="text-[12.5px] font-extrabold text-[#14212E]">Sentiment Router</div>
+                    <div class="mono text-[9px] tracking-[0.14em] text-[#8A8377] uppercase">Automatic · post-visit</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[9.5px] font-bold text-[#1F6F5C] bg-[#EAF3EF] border border-[#CFE3DA] rounded-full px-2.5 py-1 uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#1F6F5C] animate-pulse"></span> Live
+                </span>
+              </div>
+
+              <div class="mt-4 space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-[#EAF3EF]/70 border border-[#CFE3DA]">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] font-extrabold text-[#145242] flex items-center gap-1.5">
+                      <i data-lucide="star" class="w-3.5 h-3.5 text-[#B47A20] fill-[#B47A20]"></i> 4★ – 5★ Promoters
+                    </span>
+                    <span class="mono text-[8.5px] font-bold bg-[#1F6F5C] text-white rounded px-1.5 py-0.5 tracking-wider">PUBLIC BOOST</span>
+                  </div>
+                  <p class="text-[11px] leading-snug text-[#3E5A50]">Google Maps opens with a Gemini-written draft, one tap away.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#FBEBEA]/80 border border-[#F3CFCD]">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] font-extrabold text-[#8E1B20] flex items-center gap-1.5">
+                      <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-[#D8262C]"></i> 1★ – 3★ Detractors
+                    </span>
+                    <span class="mono text-[8.5px] font-bold bg-[#D8262C] text-white rounded px-1.5 py-0.5 tracking-wider">PRIVATE SHIELD</span>
+                  </div>
+                  <p class="text-[11px] leading-snug text-[#7A4340]">Routed straight to a manager ticket. Never posted publicly.</p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-[#EFE8DA] flex items-center justify-between">
+                <span class="mono text-[9.5px] tracking-[0.1em] text-[#8A8377]">THRESHOLD 4.0★ · AUTO</span>
+                <span class="stamp">Zero leaks</span>
+              </div>
+            </div>
+
+            <div class="relative mt-5 ml-auto mr-1 w-max bg-[#14212E] text-[#F7F3EA] rounded-xl px-4 py-3 rotate-[1.5deg] shadow-lg">
+              <div class="mono text-[8.5px] tracking-[0.16em] text-[#C9BBA3]">THIS MONTH</div>
+              <div class="flex items-center gap-3 mt-1 text-[11px] font-semibold">
+                <span>182 invites</span>
+                <span class="text-[#D8262C]">●</span>
+                <span>96 boosts</span>
+                <span class="text-[#D8262C]">●</span>
+                <span>0 leaks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-click demo access -->
+      <div class="max-w-7xl mx-auto px-6 pb-14 relative z-10">
+        <div class="bg-white border border-[#E4DACB] rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-[#FBEBEA] border border-[#F3CFCD] text-[#D8262C] flex items-center justify-center">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="text-[12.5px] font-extrabold text-[#14212E]">One-click evaluator access</span>
+              <span class="hidden sm:inline text-[10.5px] text-[#8A8377] font-medium">Pick a seeded tenant — no password needed</span>
+            </div>
+            <span class="mono text-[10px] text-[#8A8377]">PASSWORD FOR ALL · <b class="text-[#14212E]">Password123!</b></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <button type="button" class="demo-login-btn demo-chip" data-email="marcus@apexauto.com" data-password="Password123!">
+              <div class="text-[11.5px] font-bold text-[#14212E]">Apex Auto</div>
+              <div class="text-[9.5px] text-[#8A8377] font-medium">Mechanic shop</div>
+            </button>
+            <button type="button" class="demo-login-btn demo-chip" data-email="director@finonra.com" data-password="Password123!">
+              <div class="text-[11.5px] font-bold text-[#14212E]">Finonra Wealth</div>
+              <div class="text-[9.5px] text-[#8A8377] font-medium">Finance advisory</div>
+            </button>
+            <button type="button" class="demo-login-btn demo-chip" data-email="dr.elena@brightsmile.com" data-password="Password123!">
+              <div class="text-[11.5px] font-bold text-[#14212E]">BrightSmile</div>
+              <div class="text-[9.5px] text-[#8A8377] font-medium">Dental clinic</div>
+            </button>
+            <button type="button" class="demo-login-btn demo-chip" data-email="sophia@urbanvogue.com" data-password="Password123!">
+              <div class="text-[11.5px] font-bold text-[#14212E]">Urban Vogue</div>
+              <div class="text-[9.5px] text-[#8A8377] font-medium">Luxury spa</div>
+            </button>
+            <button type="button" class="demo-login-btn demo-chip" data-email="ceo@nexacloud.io" data-password="Password123!">
+              <div class="text-[11.5px] font-bold text-[#14212E]">NexaCloud</div>
+              <div class="text-[9.5px] text-[#8A8377] font-medium">B2B SaaS</div>
+            </button>
+            <button type="button" class="demo-login-btn demo-chip !bg-[#FBEBEA] !border-[#F3CFCD] hover:!border-[#D8262C]" data-email="admin@reviewrocket.io" data-password="Password123!">
+              <div class="text-[11.5px] font-bold text-[#B91E23]">SuperAdmin</div>
+              <div class="text-[9.5px] text-[#A6605C] font-medium">Global platform</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= HOW IT WORKS ============================= -->
+    <section id="how-it-works" class="py-20 px-6 bg-white border-b border-[#E4DACB]">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-6 lg:items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="eyebrow">The three-step loop</span>
+            <h2 class="mt-4 font-heading text-[32px] leading-[1.08] sm:text-[42px] text-[#14212E]">
+              A quieter way to earn<br class="hidden sm:block"> louder reviews
+            </h2>
+          </div>
+          <p class="lg:col-span-5 text-[13px] leading-relaxed text-[#5C6B77] max-w-md lg:ml-auto">
+            Set it up once behind the counter. From then on every visit ends with a polite nudge — and every mood gets routed to exactly the right place.
+          </p>
+        </div>
+
+        <div class="border-t border-[#E4DACB]">
+          <div class="editorial-row grid md:grid-cols-12 gap-4 md:gap-8 py-8 px-2 md:px-4 items-start border-b border-[#E4DACB]">
+            <div class="md:col-span-1 font-heading text-[34px] leading-none text-[#C9BBA3]">01</div>
+            <div class="md:col-span-3">
+              <h3 class="font-heading text-[22px] text-[#14212E]">Send the invite</h3>
+              <p class="mono text-[9.5px] tracking-[0.12em] text-[#8A8377] uppercase mt-1">Personalized · post-service</p>
+            </div>
+            <div class="md:col-span-5">
+              <p class="text-[13px] leading-relaxed text-[#4B5A66]">
+                Right after the appointment, ReviewRocket dispatches a personalised review request with the customer's name and service. Batch-import your appointment sheet as a CSV if you prefer.
+              </p>
+            </div>
+            <div class="md:col-span-3 flex flex-wrap gap-1.5 md:justify-end">
+              <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">SMS</span>
+              <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">WhatsApp</span>
+              <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">Email</span>
+            </div>
+          </div>
+
+          <div class="editorial-row grid md:grid-cols-12 gap-4 md:gap-8 py-8 px-2 md:px-4 items-start border-b border-[#E4DACB]">
+            <div class="md:col-span-1 font-heading text-[34px] leading-none text-[#C9BBA3]">02</div>
+            <div class="md:col-span-3">
+              <h3 class="font-heading text-[22px] text-[#14212E]">Let sentiment route it</h3>
+              <p class="mono text-[9.5px] tracking-[0.12em] text-[#8A8377] uppercase mt-1">4★ threshold · configurable</p>
+            </div>
+            <div class="md:col-span-5">
+              <p class="text-[13px] leading-relaxed text-[#4B5A66]">
+                Four and five star visitors are handed a thoughtful Gemini draft and sent to your Google profile. Everything below the threshold becomes a private resolution ticket for the manager.
+              </p>
+            </div>
+            <div class="md:col-span-3 flex flex-wrap gap-1.5 md:justify-end">
+              <span class="text-[10px] font-bold bg-[#EAF3EF] border border-[#CFE3DA] text-[#1F6F5C] rounded-full px-2.5 py-1">Gemini drafts</span>
+              <span class="text-[10px] font-bold bg-[#FBEBEA] border border-[#F3CFCD] text-[#B91E23] rounded-full px-2.5 py-1">Private shield</span>
+            </div>
+          </div>
+
+          <div class="editorial-row grid md:grid-cols-12 gap-4 md:gap-8 py-8 px-2 md:px-4 items-start border-b border-[#E4DACB]">
+            <div class="md:col-span-1 font-heading text-[34px] leading-none text-[#C9BBA3]">03</div>
+            <div class="md:col-span-3">
+              <h3 class="font-heading text-[22px] text-[#14212E]">Watch the 3-pack move</h3>
+              <p class="mono text-[9.5px] tracking-[0.12em] text-[#8A8377] uppercase mt-1">Volume · velocity · NPS</p>
+            </div>
+            <div class="md:col-span-5">
+              <p class="text-[13px] leading-relaxed text-[#4B5A66]">
+                Review count, review cadence and sentiment all feed the local ranking signal. Track the lift in one calm dashboard — no spreadsheets required.
+              </p>
+            </div>
+            <div class="md:col-span-3 flex flex-wrap gap-1.5 md:justify-end">
+              <span class="text-[10px] font-bold bg-[#FBF2DF] border border-[#EEDDB9] text-[#8A5A12] rounded-full px-2.5 py-1">NPS</span>
+              <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">Live telemetry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= SIMULATOR ============================= -->
+    <section id="simulator" class="paper-bg py-20 px-6 border-b border-[#E4DACB]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="eyebrow justify-center">Hands-on demonstration</span>
+          <h2 class="mt-4 font-heading text-[32px] leading-[1.08] sm:text-[42px] text-[#14212E]">
+            Tap a star. Watch the router decide.
+          </h2>
+          <p class="mt-3 text-[13px] text-[#5C6B77] leading-relaxed">
+            The same logic that runs inside the workstation — try a five-star visit, then a two-star one.
+          </p>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white border border-[#E4DACB] rounded-2xl p-6 sm:p-7 shadow-sm">
+            <div class="mono text-[10px] tracking-[0.14em] text-[#8A8377] uppercase mb-1">Customer experience</div>
+            <div class="text-[12px] font-bold text-[#14212E] mb-4">How was today's visit?</div>
+            <div class="flex items-center justify-center gap-2 sm:gap-3 text-[40px] py-5 bg-[#FBF7EF] border border-[#E4DACB] rounded-xl">
+              <button type="button" class="sim-star-btn text-slate-300 hover:text-amber-500 transition transform hover:scale-125 focus:outline-none" data-sim-star="1" onclick="simulateLandingFunnel(1)">★</button>
+              <button type="button" class="sim-star-btn text-slate-300 hover:text-amber-500 transition transform hover:scale-125 focus:outline-none" data-sim-star="2" onclick="simulateLandingFunnel(2)">★</button>
+              <button type="button" class="sim-star-btn text-slate-300 hover:text-amber-500 transition transform hover:scale-125 focus:outline-none" data-sim-star="3" onclick="simulateLandingFunnel(3)">★</button>
+              <button type="button" class="sim-star-btn text-slate-300 hover:text-amber-500 transition transform hover:scale-125 focus:outline-none" data-sim-star="4" onclick="simulateLandingFunnel(4)">★</button>
+              <button type="button" class="sim-star-btn text-slate-300 hover:text-amber-500 transition transform hover:scale-125 focus:outline-none" data-sim-star="5" onclick="simulateLandingFunnel(5)">★</button>
+            </div>
+            <p class="text-[10.5px] text-[#8A8377] mt-4 leading-relaxed">
+              Try <b class="text-[#14212E]">5 stars</b> first, then <b class="text-[#14212E]">2 stars</b> to see the shield take over.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="simulatorOutput">
+              <div class="p-6 bg-white border border-dashed border-[#D3C6B2] rounded-2xl text-[#8A8377] text-xs font-medium flex items-center gap-3">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#D8262C]"></i>
+                Tap any star to run the live sentiment simulation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= FEATURES ============================= -->
+    <section id="features" class="py-20 px-6 bg-white border-b border-[#E4DACB]">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-6 lg:items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="eyebrow">The full toolset</span>
+            <h2 class="mt-4 font-heading text-[32px] leading-[1.08] sm:text-[42px] text-[#14212E]">
+              Small-business reputation,<br class="hidden sm:block"> handled properly
+            </h2>
+          </div>
+          <p class="lg:col-span-5 text-[13px] leading-relaxed text-[#5C6B77] max-w-md lg:ml-auto">
+            Everything a local business actually needs — no enterprise bloat, no noisy dashboards, no review gating games.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="feature-cell">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-[#FBEBEA] border border-[#F3CFCD] text-[#D8262C] flex items-center justify-center">
+                <i data-lucide="send" class="w-5 h-5"></i>
+              </span>
+              <span class="feature-num">01</span>
+            </div>
+            <h4 class="font-heading text-[19px] text-[#14212E] mb-2">Multi-channel dispatch</h4>
+            <p class="text-[12.5px] leading-relaxed text-[#5C6B77]">
+              Personalized review invitations by SMS, WhatsApp or email — sent immediately after service or imported in a single CSV batch.
+            </p>
+          </div>
+
+          <div class="feature-cell">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-[#EDF2F7] border border-[#D7E1EB] text-[#0E2A47] flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </span>
+              <span class="feature-num">02</span>
+            </div>
+            <h4 class="font-heading text-[19px] text-[#14212E] mb-2">Configurable sentiment shield</h4>
+            <p class="text-[12.5px] leading-relaxed text-[#5C6B77]">
+              Choose your own routing threshold. Anything below it becomes a private resolution ticket instead of a public one-star.
+            </p>
+          </div>
+
+          <div class="feature-cell">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-[#FBF2DF] border border-[#EEDDB9] text-[#B47A20] flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </span>
+              <span class="feature-num">03</span>
+            </div>
+            <h4 class="font-heading text-[19px] text-[#14212E] mb-2">Gemini review drafts</h4>
+            <p class="text-[12.5px] leading-relaxed text-[#5C6B77]">
+              Reviewer's block, solved. Authentic, keyword-rich drafts are generated from the actual service so copying takes seconds.
+            </p>
+          </div>
+
+          <div class="feature-cell">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-[#EAF3EF] border border-[#CFE3DA] text-[#1F6F5C] flex items-center justify-center">
+                <i data-lucide="qr-code" class="w-5 h-5"></i>
+              </span>
+              <span class="feature-num">04</span>
+            </div>
+            <h4 class="font-heading text-[19px] text-[#14212E] mb-2">Printed counter standee</h4>
+            <p class="text-[12.5px] leading-relaxed text-[#5C6B77]">
+              Generate a print-ready acrylic card stand with your own QR code. Patients and guests scan while paying — done.
+            </p>
+          </div>
+
+          <div class="feature-cell">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-[#F7F2E8] border border-[#E4DACB] text-[#14212E] flex items-center justify-center">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </span>
+              <span class="feature-num">05</span>
+            </div>
+            <h4 class="font-heading text-[19px] text-[#14212E] mb-2">Telemetry & NPS</h4>
+            <p class="text-[12.5px] leading-relaxed text-[#5C6B77]">
+              Open rates, conversion ratio, Net Promoter Score and estimated local rank lift — all in one readable view.
+            </p>
+          </div>
+
+          <div class="feature-cell">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-[#F1EADB] border border-[#E4DACB] text-[#8A5A12] flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </span>
+              <span class="feature-num">06</span>
+            </div>
+            <h4 class="font-heading text-[19px] text-[#14212E] mb-2">Multi-tenant by design</h4>
+            <p class="text-[12.5px] leading-relaxed text-[#5C6B77]">
+              Strict tenant isolation, multiple business locations and platform-wide SuperAdmin governance baked into the schema.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PROOF ============================= -->
+    <section id="proof" class="paper-bg py-20 px-6 border-b border-[#E4DACB]">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-6 lg:items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="eyebrow">Verified outcomes</span>
+            <h2 class="mt-4 font-heading text-[32px] leading-[1.08] sm:text-[42px] text-[#14212E]">
+              Businesses that stopped<br class="hidden sm:block"> worrying about reviews
+            </h2>
+          </div>
+          <p class="lg:col-span-5 text-[13px] leading-relaxed text-[#5C6B77] max-w-md lg:ml-auto">
+            Numbers from seeded tenants used across the capstone evaluation — a mechanic, a wealth advisor and a dental clinic.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="quote-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9.5px] font-black uppercase tracking-wider bg-[#FBEBEA] text-[#B91E23] border border-[#F3CFCD] rounded-full px-2.5 py-1">Automotive</span>
+              <span class="text-[11px] font-black text-[#B47A20]">★ 4.9 / 5.0</span>
+            </div>
+            <div class="quote-mark">“</div>
+            <p class="text-[13px] leading-relaxed text-[#4B5A66] -mt-2">
+              We used to get random one-star complaints about wait times. Now those land directly on my phone, and we've quietly added 38 new five-star reviews.
+            </p>
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-[#EFE8DA]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-[#14212E] text-[#F7F3EA] text-[10px] font-black flex items-center justify-center">MV</div>
+                <div>
+                  <div class="text-[11.5px] font-bold text-[#14212E]">Marcus Vance</div>
+                  <div class="text-[10px] text-[#8A8377]">Apex Auto Repair</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-black text-[#1F6F5C]">+40 NPS</span>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9.5px] font-black uppercase tracking-wider bg-[#EDF2F7] text-[#0E2A47] border border-[#D7E1EB] rounded-full px-2.5 py-1">Wealth</span>
+              <span class="text-[11px] font-black text-[#B47A20]">★ 5.0 / 5.0</span>
+            </div>
+            <div class="quote-mark">“</div>
+            <p class="text-[13px] leading-relaxed text-[#4B5A66] -mt-2">
+              High-net-worth clients love the one-tap drafts. Fifteen seconds to leave a thoughtful review, and our local advisory authority has never looked better.
+            </p>
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-[#EFE8DA]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-[#0E2A47] text-[#F7F3EA] text-[10px] font-black flex items-center justify-center">AW</div>
+                <div>
+                  <div class="text-[11.5px] font-bold text-[#14212E]">Alexander Wright</div>
+                  <div class="text-[10px] text-[#8A8377]">Finonra Wealth</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-black text-[#1F6F5C]">+48 NPS</span>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9.5px] font-black uppercase tracking-wider bg-[#EAF3EF] text-[#145242] border border-[#CFE3DA] rounded-full px-2.5 py-1">Healthcare</span>
+              <span class="text-[11px] font-black text-[#B47A20]">★ 4.9 / 5.0</span>
+            </div>
+            <div class="quote-mark">“</div>
+            <p class="text-[13px] leading-relaxed text-[#4B5A66] -mt-2">
+              The printed standee on our checkout desk changed everything. Patients scan while paying, and reviews grew 300% in sixty days.
+            </p>
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-[#EFE8DA]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-[#1F6F5C] text-[#F7F3EA] text-[10px] font-black flex items-center justify-center">ER</div>
+                <div>
+                  <div class="text-[11.5px] font-bold text-[#14212E]">Dr. Elena Rostova</div>
+                  <div class="text-[10px] text-[#8A8377]">BrightSmile Dental</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-black text-[#1F6F5C]">+42 NPS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PRICING ============================= -->
+    <section id="pricing" class="py-20 px-6 bg-white border-b border-[#E4DACB]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="eyebrow justify-center">Simple pricing</span>
+          <h2 class="mt-4 font-heading text-[32px] leading-[1.08] sm:text-[42px] text-[#14212E]">
+            Pick a plan, keep the shield
+          </h2>
+          <p class="mt-3 text-[13px] text-[#5C6B77]">
+            Every tier includes sentiment routing and the Google Maps booster engine.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 items-stretch">
+          <div class="theme-card p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading text-[20px] text-[#14212E]">Starter Store</h3>
+              <p class="text-[11px] text-[#8A8377] mt-1 font-medium">Independent shops and solo practitioners</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="price-figure text-[#14212E]">$49</span>
+                <span class="text-[11px] text-[#8A8377] font-medium">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-[12px] text-[#4B5A66]">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Up to 250 review invites / month</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> SMS &amp; email dispatch</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Sentiment friction shield</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Printable QR counter standee</li>
+              </ul>
+            </div>
+            <button type="button" onclick="showLogin()" class="w-full mt-8 py-3 btn-outline-ink rounded-xl text-[12px]">
+              Launch Starter workstation
+            </button>
+          </div>
+
+          <div class="theme-card plan-featured p-7 flex flex-col justify-between relative">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D8262C] text-white text-[9px] font-black uppercase tracking-[0.12em] px-3 py-1 rounded-full shadow-md">
+              Most popular
+            </div>
+            <div>
+              <h3 class="font-heading text-[20px] text-[#14212E]">Growth Business</h3>
+              <p class="text-[11px] text-[#8A8377] mt-1 font-medium">Growing clinics, shops and firms</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="price-figure text-[#D8262C]">$99</span>
+                <span class="text-[11px] text-[#8A8377] font-medium">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-[12px] text-[#3A4A58] font-medium">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#D8262C] mt-0.5 shrink-0"></i> Unlimited review invites</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#D8262C] mt-0.5 shrink-0"></i> Gemini review synthesis</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#D8262C] mt-0.5 shrink-0"></i> WhatsApp &amp; SMS dispatch</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#D8262C] mt-0.5 shrink-0"></i> CSV customer imports</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#D8262C] mt-0.5 shrink-0"></i> Live Net Promoter Score</li>
+              </ul>
+            </div>
+            <button type="button" onclick="showLogin()" class="w-full mt-8 py-3.5 btn-rocket-primary rounded-xl text-[12px]">
+              Launch Growth workstation
+            </button>
+          </div>
+
+          <div class="theme-card p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading text-[20px] text-[#14212E]">Enterprise &amp; Agency</h3>
+              <p class="text-[11px] text-[#8A8377] mt-1 font-medium">Multi-location franchises and agencies</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="price-figure text-[#14212E]">$199</span>
+                <span class="text-[11px] text-[#8A8377] font-medium">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-[12px] text-[#4B5A66]">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Multiple tenant locations</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Platform SuperAdmin governance</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Custom Place IDs &amp; support</li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1F6F5C] mt-0.5 shrink-0"></i> Full REST API webhook access</li>
+              </ul>
+            </div>
+            <button type="button" onclick="showLogin()" class="w-full mt-8 py-3 btn-outline-ink rounded-xl text-[12px]">
+              Launch Enterprise workstation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= ACADEMIC ============================= -->
+    <section id="academic" class="paper-bg py-16 px-6">
+      <div class="max-w-4xl mx-auto bg-white border border-[#E4DACB] rounded-2xl p-7 sm:p-9 flex flex-col sm:flex-row items-center gap-7 shadow-sm">
+        <div class="brand-logo-frame shrink-0">
+          <img src="/images/ptut-logo.png" alt="Punjab Tianjin University of Technology (PTUT)" class="h-16 w-16 object-contain">
+        </div>
+        <div class="text-center sm:text-left flex-1">
+          <div class="mono text-[9.5px] tracking-[0.16em] uppercase text-[#D8262C] font-semibold">
+            Academic Capstone · Final Year Project 2026
+          </div>
+          <h3 class="font-heading text-[24px] text-[#14212E] mt-1.5">
+            Punjab Tianjin University of Technology
+          </h3>
+          <p class="text-[12px] text-[#5C6B77] mt-1.5 leading-relaxed">
+            Domain 4 — Local Commerce, SMB &amp; Retail Operations. Built with Node.js, Express, SQLite, Chart.js, Tailwind and Gemini AI.
+          </p>
+        </div>
+        <div class="flex sm:flex-col flex-row flex-wrap gap-1.5 shrink-0">
+          <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">44 tests passing</span>
+          <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">100% domain coverage</span>
+          <span class="text-[10px] font-bold bg-[#F7F2E8] border border-[#E4DACB] text-[#5C6B77] rounded-full px-2.5 py-1">Multi-tenant core</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= FINAL CTA ============================= -->
+    <section class="relative overflow-hidden bg-[#F1EADB] border-y border-[#E4DACB] py-20 px-6">
+      <div class="absolute -right-10 top-1/2 -translate-y-1/2 font-heading text-[260px] leading-none text-[#E4D8C2] select-none pointer-events-none" aria-hidden="true">5★</div>
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <div class="w-12 h-12 rounded-xl bg-white p-1.5 mx-auto mb-6 border border-[#E4DACB] shadow-sm flex items-center justify-center">
+          <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="w-full h-full object-contain">
+        </div>
+        <h2 class="font-heading text-[30px] leading-[1.1] sm:text-[40px] text-[#14212E]">
+          Your next five-star review is already on<br class="hidden sm:block"> your customer's phone.
+        </h2>
+        <p class="text-[13px] text-[#5C6B77] mt-4 max-w-xl mx-auto leading-relaxed">
+          Open the workstation and send the first invite in under a minute. The demo tenants are seeded and waiting.
         </p>
-      </div>
-
-      <!-- Quick Demo Credentials Box -->
-      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 mb-6 shadow-2xl">
-        <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
-          <span class="text-xs uppercase tracking-wider text-amber-300 font-extrabold flex items-center gap-1.5 font-heading">
-            <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> One-Click Demo Access
-          </span>
-          <span class="text-[11px] bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full font-mono font-bold">Password123!</span>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="showLogin()" class="px-7 py-3.5 btn-rocket-primary rounded-xl text-[13px] font-extrabold flex items-center gap-2">
+            Open ReviewRocket workstation
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <a href="/review.html?slug=finonra-finance" target="_blank" class="px-6 py-3.5 btn-outline-ink rounded-xl text-[13px] flex items-center gap-2">
+            Test the financial funnel
+          </a>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5">
-          <button type="button" class="demo-login-btn text-[11px] bg-white/15 hover:bg-blue-600 border border-white/10 rounded-2xl p-3 text-left transition font-medium group" data-email="director@finonra.com" data-password="Password123!">
-            <div class="font-bold text-white group-hover:text-amber-300 flex items-center justify-between">
-              <span>Finonra Finance</span>
-              <span class="text-[9px] bg-amber-400 text-slate-900 px-1 rounded font-black">NEW</span>
+      </div>
+    </section>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="bg-[#FBF7EF] pt-12 pb-8 px-6 border-t border-[#E4DACB] text-[#6E7B86]">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-start">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-white p-1 border border-[#E4DACB] flex items-center justify-center">
+              <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="w-full h-full object-contain">
             </div>
-            <div class="text-blue-200 text-[10px] mt-0.5">Wealth & Advisory</div>
-          </button>
-          <button type="button" class="demo-login-btn text-[11px] bg-white/15 hover:bg-blue-600 border border-white/10 rounded-2xl p-3 text-left transition font-medium group" data-email="marcus@apexauto.com" data-password="Password123!">
-            <div class="font-bold text-white group-hover:text-amber-300">Apex Auto Repair</div>
-            <div class="text-blue-200 text-[10px] mt-0.5">Automotive & Tuning</div>
-          </button>
-          <button type="button" class="demo-login-btn text-[11px] bg-white/15 hover:bg-blue-600 border border-white/10 rounded-2xl p-3 text-left transition font-medium group" data-email="dr.elena@brightsmile.com" data-password="Password123!">
-            <div class="font-bold text-white group-hover:text-amber-300">BrightSmile Dental</div>
-            <div class="text-blue-200 text-[10px] mt-0.5">Healthcare & Dental</div>
-          </button>
-          <button type="button" class="demo-login-btn text-[11px] bg-white/15 hover:bg-blue-600 border border-white/10 rounded-2xl p-3 text-left transition font-medium group" data-email="ceo@nexacloud.io" data-password="Password123!">
-            <div class="font-bold text-white group-hover:text-amber-300">NexaCloud Tech</div>
-            <div class="text-blue-200 text-[10px] mt-0.5">B2B SaaS & Cloud</div>
-          </button>
-          <button type="button" class="demo-login-btn text-[11px] bg-white/15 hover:bg-blue-600 border border-white/10 rounded-2xl p-3 text-left transition font-medium group" data-email="sophia@urbanvogue.com" data-password="Password123!">
-            <div class="font-bold text-white group-hover:text-amber-300">Urban Vogue Spa</div>
-            <div class="text-blue-200 text-[10px] mt-0.5">Salon & Luxury Spa</div>
-          </button>
-          <button type="button" class="demo-login-btn text-[11px] bg-amber-500/20 hover:bg-amber-500 hover:text-slate-900 border border-amber-400/30 rounded-2xl p-3 text-left transition font-medium group" data-email="admin@reviewrocket.io" data-password="Password123!">
-            <div class="font-bold text-amber-300 group-hover:text-slate-900">SuperAdmin</div>
-            <div class="text-amber-200/80 group-hover:text-slate-900 text-[10px] mt-0.5">Platform Governance</div>
-          </button>
+            <span class="font-extrabold text-[14px] tracking-tight text-[#14212E]">Review<span class="text-[#D8262C]">Rocket</span></span>
+          </div>
+          <p class="text-[11px] mt-3 leading-relaxed max-w-[240px]">The calm reputation engine for local business. Built for the counter, not the boardroom.</p>
+        </div>
+
+        <div class="flex items-center md:justify-center gap-6 text-[11.5px] font-semibold">
+          <a href="#how-it-works" class="hover:text-[#14212E] transition">How it works</a>
+          <a href="#features" class="hover:text-[#14212E] transition">Features</a>
+          <a href="#pricing" class="hover:text-[#14212E] transition">Pricing</a>
+          <button type="button" onclick="showLogin()" class="link-red">Sign in</button>
+        </div>
+
+        <div class="md:text-right text-[10.5px] leading-relaxed">
+          <div>© 2026 ReviewRocket Inc.</div>
+          <div class="mt-1 flex items-center md:justify-end gap-1.5">
+            <img src="/images/ptut-logo.png" alt="PTUT" class="h-4 w-4 object-contain rounded-full bg-white border border-[#E4DACB] p-0.5">
+            PTUT Capstone · FYP 2026
+          </div>
         </div>
       </div>
+    </footer>
 
-      <!-- Login Card -->
-      <div id="loginCard" class="bg-white text-slate-900 rounded-3xl p-8 shadow-2xl border border-slate-100">
-        <h2 class="text-2xl font-black mb-1 font-heading tracking-tight text-slate-900">Sign in to Workstation</h2>
-        <p class="text-xs text-slate-500 mb-6 font-medium">Manage customer reviews, boost Google Maps rankings, and shield negative feedback.</p>
+  </div>
 
-        <form id="loginForm" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Business Email Address</label>
-            <input type="email" id="loginEmail" required placeholder="owner@business.com" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Account Password</label>
-            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </div>
-          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 text-white font-extrabold rounded-xl text-sm shadow-xl shadow-blue-700/20 transition transform hover:-translate-y-0.5">
-            Authenticate & Open Dashboard
-          </button>
-        </form>
+  <!-- ======================================================================= -->
+  <!-- 2. AUTHENTICATION VIEW                                                   -->
+  <!-- ======================================================================= -->
+  <div id="authContainer" class="hidden min-h-screen bg-[#F7F2E8] relative overflow-hidden flex items-center justify-center">
 
-        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
-          <p class="text-xs text-slate-500">
-            Need a new tenant business?
-            <button type="button" id="toggleSignupBtn" class="text-blue-700 font-bold hover:underline ml-1">Register Business</button>
-          </p>
-        </div>
+    <div class="absolute -top-40 -right-40 w-[460px] h-[460px] rounded-full border border-[#E4DACB] opacity-60 pointer-events-none"></div>
+    <div class="absolute -bottom-60 -left-40 w-[520px] h-[520px] rounded-full border border-[#E4DACB] opacity-40 pointer-events-none"></div>
+
+    <div class="w-full max-w-6xl mx-auto px-6 py-10 relative z-10">
+
+      <div class="flex items-center justify-between mb-8">
+        <button type="button" onclick="showLanding()" class="inline-flex items-center gap-2 text-[11.5px] font-bold text-[#4B5A66] hover:text-[#14212E] bg-white px-3.5 py-2 rounded-lg border border-[#E4DACB] transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Back to landing page</span>
+        </button>
+        <a href="/" onclick="showLanding(); return false;" class="text-[11.5px] text-[#D8262C] font-bold flex items-center gap-1 hover:underline">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i> Home
+        </a>
       </div>
 
-      <!-- Signup Card (Toggleable) -->
-      <div id="signupCard" class="hidden bg-white text-slate-900 rounded-3xl p-8 shadow-2xl border border-slate-100">
-        <h2 class="text-2xl font-black mb-1 font-heading tracking-tight text-slate-900">Register New Business</h2>
-        <p class="text-xs text-slate-500 mb-6 font-medium">Create your multi-tenant reputation management portal in seconds.</p>
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
 
-        <form id="signupForm" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Owner / Manager Name *</label>
-            <input type="text" id="signupName" required placeholder="Alexander Wright" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Business Email Address *</label>
-            <input type="email" id="signupEmail" required placeholder="director@finonra.com" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Password (min 8 chars) *</label>
-            <input type="password" id="signupPassword" required minlength="8" placeholder="Password123!" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Business Name *</label>
-              <input type="text" id="signupBusinessName" required placeholder="Finonra Wealth" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+        <!-- Editorial panel -->
+        <aside class="hidden lg:block pt-4 pr-6">
+          <div class="flex items-center gap-3.5">
+            <div class="brand-logo-frame">
+              <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="h-14 w-auto object-contain">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Industry Category *</label>
-              <input type="text" id="signupCategory" required placeholder="Financial Advisory" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+              <div class="font-heading text-[26px] text-[#14212E] leading-tight">Review<span class="text-[#D8262C] italic">Rocket</span></div>
+              <div class="mono text-[9px] tracking-[0.18em] uppercase text-[#8A8377]">Reputation studio · v1.0</div>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Google Place ID (Optional)</label>
-            <input type="text" id="signupPlaceId" placeholder="e.g. ChIJN1t_tDeuEmsRUsoyG83frY4" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-mono">
-          </div>
-          <button type="submit" class="w-full py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-xl text-xs shadow-lg transition">
-            Create Business Workstation
-          </button>
-        </form>
 
-        <div class="mt-4 pt-4 border-t border-slate-100 text-center">
-          <p class="text-xs text-slate-500">
-            Already have an account?
-            <button type="button" id="toggleLoginBtn" class="text-blue-700 font-bold hover:underline ml-1">Sign In</button>
+          <h1 class="font-heading text-[42px] leading-[1.08] text-[#14212E] mt-10">
+            Your reputation,<br> kept in <span class="italic text-[#D8262C]">good ink.</span>
+          </h1>
+          <p class="text-[13px] leading-relaxed text-[#5C6B77] mt-5 max-w-sm">
+            One calm desk for review invites, private resolution tickets and live telemetry — without the noise of a growth tool.
           </p>
+
+          <div class="mt-9 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white border border-[#E4DACB] text-[#1F6F5C] flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-[12px] font-bold text-[#14212E]">Friction stays private</div>
+                <div class="text-[11px] text-[#8A8377] mt-0.5">Unhappy guests reach a manager, not Google.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white border border-[#E4DACB] text-[#B47A20] flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-[12px] font-bold text-[#14212E]">Drafts written for you</div>
+                <div class="text-[11px] text-[#8A8377] mt-0.5">Gemini turns a happy visit into a ready review.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white border border-[#E4DACB] text-[#0E2A47] flex items-center justify-center shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-[12px] font-bold text-[#14212E]">Telemetry without spreadsheets</div>
+                <div class="text-[11px] text-[#8A8377] mt-0.5">Invites, conversions and NPS in one view.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-[#E4DACB] flex items-center gap-2.5">
+            <img src="/images/ptut-logo.png" alt="PTUT" class="h-7 w-7 object-contain rounded-full bg-white border border-[#E4DACB] p-0.5">
+            <span class="text-[10.5px] text-[#8A8377] font-medium">Punjab Tianjin University of Technology · Capstone 2026</span>
+          </div>
+        </aside>
+
+        <!-- Forms column -->
+        <div class="w-full max-w-md mx-auto lg:max-w-none">
+
+          <!-- Demo access -->
+          <div class="bg-white border border-[#E4DACB] rounded-2xl p-4 mb-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#B91E23] font-black flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-[#D8262C]"></i> One-click demo access
+              </span>
+              <span class="mono text-[9.5px] bg-[#FBEBEA] text-[#B91E23] border border-[#F3CFCD] px-2 py-0.5 rounded-full font-bold">Password123!</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" class="demo-login-btn demo-chip !p-2.5" data-email="director@finonra.com" data-password="Password123!">
+                <div class="text-[10.5px] font-bold text-[#14212E]">Finonra</div>
+                <div class="text-[9px] text-[#8A8377]">Wealth</div>
+              </button>
+              <button type="button" class="demo-login-btn demo-chip !p-2.5" data-email="marcus@apexauto.com" data-password="Password123!">
+                <div class="text-[10.5px] font-bold text-[#14212E]">Apex Auto</div>
+                <div class="text-[9px] text-[#8A8377]">Automotive</div>
+              </button>
+              <button type="button" class="demo-login-btn demo-chip !p-2.5" data-email="dr.elena@brightsmile.com" data-password="Password123!">
+                <div class="text-[10.5px] font-bold text-[#14212E]">BrightSmile</div>
+                <div class="text-[9px] text-[#8A8377]">Dental</div>
+              </button>
+              <button type="button" class="demo-login-btn demo-chip !p-2.5" data-email="ceo@nexacloud.io" data-password="Password123!">
+                <div class="text-[10.5px] font-bold text-[#14212E]">NexaCloud</div>
+                <div class="text-[9px] text-[#8A8377]">B2B SaaS</div>
+              </button>
+              <button type="button" class="demo-login-btn demo-chip !p-2.5" data-email="sophia@urbanvogue.com" data-password="Password123!">
+                <div class="text-[10.5px] font-bold text-[#14212E]">Urban Vogue</div>
+                <div class="text-[9px] text-[#8A8377]">Spa</div>
+              </button>
+              <button type="button" class="demo-login-btn demo-chip !p-2.5 !bg-[#FBEBEA] !border-[#F3CFCD]" data-email="admin@reviewrocket.io" data-password="Password123!">
+                <div class="text-[10.5px] font-bold text-[#B91E23]">SuperAdmin</div>
+                <div class="text-[9px] text-[#A6605C]">All data</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Login Card -->
+          <div id="loginCard" class="bg-white text-[#14212E] rounded-2xl p-7 sm:p-8 shadow-sm border border-[#E4DACB]">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="font-heading text-[26px] tracking-tight text-[#14212E]">Sign in to the desk</h2>
+              <span class="mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FBEBEA] text-[#B91E23] border border-[#F3CFCD]">v1.0</span>
+            </div>
+            <p class="text-[11.5px] text-[#8A8377] mb-6 leading-relaxed">Manage reviews, boost local rankings and keep negative feedback private.</p>
+
+            <form id="loginForm" class="space-y-4">
+              <div>
+                <label class="block text-[11px] font-bold text-[#14212E] mb-1.5">Business email address</label>
+                <input type="email" id="loginEmail" required placeholder="owner@business.com" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[13px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#14212E] mb-1.5">Account password</label>
+                <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[13px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+              </div>
+              <button type="submit" class="w-full py-3 btn-rocket-primary rounded-xl text-[12px] flex items-center justify-center gap-2">
+                <span>Authenticate &amp; open dashboard</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-[#EFE8DA] text-center">
+              <p class="text-[11.5px] text-[#8A8377]">
+                Need a new tenant business?
+                <button type="button" id="toggleSignupBtn" class="link-red ml-1">Register business</button>
+              </p>
+            </div>
+          </div>
+
+          <!-- Signup Card -->
+          <div id="signupCard" class="hidden bg-white text-[#14212E] rounded-2xl p-7 sm:p-8 shadow-sm border border-[#E4DACB]">
+            <h2 class="font-heading text-[26px] tracking-tight text-[#14212E] mb-1">Register a new business</h2>
+            <p class="text-[11.5px] text-[#8A8377] mb-6">Create your multi-tenant reputation desk in seconds.</p>
+
+            <form id="signupForm" class="space-y-3.5">
+              <div>
+                <label class="block text-[11px] font-bold text-[#14212E] mb-1">Owner / manager name *</label>
+                <input type="text" id="signupName" required placeholder="Alexander Wright" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[12px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#14212E] mb-1">Business email address *</label>
+                <input type="email" id="signupEmail" required placeholder="director@finonra.com" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[12px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#14212E] mb-1">Password (min 8 chars) *</label>
+                <input type="password" id="signupPassword" required minlength="8" placeholder="Password123!" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[12px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-[#14212E] mb-1">Business name *</label>
+                  <input type="text" id="signupBusinessName" required placeholder="Finonra Wealth" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[12px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-[#14212E] mb-1">Industry *</label>
+                  <input type="text" id="signupCategory" required placeholder="Financial Advisory" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[12px] bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#14212E] mb-1">Google Place ID (optional)</label>
+                <input type="text" id="signupPlaceId" placeholder="e.g. ChIJN1t_tDeuEmsRUsoyG83frY4" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-[12px] font-mono bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+              </div>
+              <button type="submit" class="w-full py-3 btn-rocket-primary rounded-xl text-[12px]">
+                Create business workstation
+              </button>
+            </form>
+
+            <div class="mt-4 pt-4 border-t border-[#EFE8DA] text-center">
+              <p class="text-[11.5px] text-[#8A8377]">
+                Already have an account?
+                <button type="button" id="toggleLoginBtn" class="link-red ml-1">Sign in</button>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-2.5 text-[10.5px] text-[#8A8377] lg:hidden">
+            <img src="/images/ptut-logo.png" alt="PTUT" class="h-6 w-6 object-contain rounded-full bg-white border border-[#E4DACB] p-0.5">
+            <span>Punjab Tianjin University of Technology · Capstone 2026</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- MAIN APPLICATION DASHBOARD (AUTHENTICATED)                                -->
-  <!-- ========================================================================= -->
-  <div id="appContainer" class="hidden min-h-[calc(100vh-32px)] flex bg-slate-50">
+  <!-- ======================================================================= -->
+  <!-- 3. MAIN APPLICATION DASHBOARD (AUTHENTICATED)                            -->
+  <!-- ======================================================================= -->
+  <div id="appContainer" class="hidden min-h-screen flex bg-[#F7F2E8]">
 
     <!-- Sidebar Navigation -->
-    <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between shrink-0 border-r border-slate-800">
+    <aside class="w-64 bg-[#FFFDF8] text-[#14212E] flex flex-col justify-between shrink-0 border-r border-[#E4DACB]">
       <div>
         <!-- Brand Header -->
-        <div class="p-6 border-b border-slate-800/80">
+        <div class="p-5 border-b border-[#E4DACB]">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/20">
-              <i data-lucide="rocket" class="w-5 h-5"></i>
+            <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center border border-[#E4DACB] shadow-sm shrink-0">
+              <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="w-full h-full object-contain">
             </div>
-            <div>
-              <h1 class="text-lg font-black tracking-tight text-white font-heading">
-                Review<span class="text-amber-400">Rocket</span>
+            <div class="overflow-hidden">
+              <h1 class="text-base font-extrabold tracking-tight text-[#14212E] font-heading">
+                Review<span class="text-[#D8262C]">Rocket</span>
               </h1>
               <div class="flex items-center gap-1.5 mt-0.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-[10px] text-blue-200 font-medium">Reputation Engine</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1F6F5C] animate-pulse"></span>
+                <span class="text-[9px] text-[#8A8377] font-bold uppercase tracking-wider">Reputation booster</span>
               </div>
             </div>
           </div>
 
-          <!-- Active Business Card in Sidebar -->
-          <div class="mt-4 p-3 bg-slate-800/60 rounded-xl border border-slate-700/60">
-            <div id="businessDisplayName" class="text-xs font-extrabold text-white truncate font-heading">Business Portal</div>
-            <div class="flex items-center justify-between mt-1">
-              <span id="userRoleBadge" class="text-[9px] bg-blue-500/20 text-blue-300 font-mono px-2 py-0.5 rounded-full font-bold">OWNER</span>
-              <a id="sidebarPublicFunnelLink" href="#" target="_blank" class="text-[10px] text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold">
+          <div class="mt-4 p-3 bg-[#F7F2E8] rounded-xl border border-[#E4DACB]">
+            <div id="businessDisplayName" class="text-xs font-extrabold text-[#14212E] truncate">Business Portal</div>
+            <div class="flex items-center justify-between mt-1.5">
+              <span id="userRoleBadge" class="text-[8.5px] bg-[#FBEBEA] text-[#B91E23] border border-[#F3CFCD] font-mono px-2 py-0.5 rounded-full font-bold">OWNER</span>
+              <a id="sidebarPublicFunnelLink" href="#" target="_blank" class="text-[10px] text-[#B91E23] hover:underline flex items-center gap-1 font-bold">
                 Funnel <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Navigation Links -->
-        <nav class="p-4 space-y-1.5">
+        <nav class="p-3.5 space-y-1">
           <button id="nav-overview" data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
-            <i data-lucide="layout-dashboard" class="w-4 h-4 text-blue-400"></i>
-            <span>Telemetry Overview</span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-[#D8262C]"></i>
+            <span>Telemetry overview</span>
           </button>
           <button id="nav-customers" data-tab="customers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
-            <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
-            <span>Customer CRM & Invites</span>
+            <i data-lucide="users" class="w-4 h-4 text-[#1F6F5C]"></i>
+            <span>Customer CRM &amp; invites</span>
           </button>
           <button id="nav-reviews" data-tab="reviews" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
-            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
-            <span>Reviews & Shield Funnel</span>
+            <i data-lucide="shield-alert" class="w-4 h-4 text-[#B47A20]"></i>
+            <span>Reviews &amp; shield funnel</span>
           </button>
           <button id="nav-settings" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
-            <i data-lucide="qr-code" class="w-4 h-4 text-indigo-400"></i>
-            <span>Standee QR & Rules</span>
+            <i data-lucide="qr-code" class="w-4 h-4 text-[#0E2A47]"></i>
+            <span>Standee QR &amp; rules</span>
           </button>
-          <button id="adminTabBtn" data-tab="admin" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left border border-amber-500/30 bg-amber-500/10 text-amber-300">
-            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
-            <span>Platform Governance</span>
+          <button id="adminTabBtn" data-tab="admin" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left border border-[#F3CFCD] bg-[#FBEBEA] text-[#B91E23]">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#D8262C]"></i>
+            <span>Platform governance</span>
           </button>
         </nav>
       </div>
 
-      <!-- User footer / Logout -->
-      <div class="p-4 border-t border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2.5 overflow-hidden">
-          <div class="w-8 h-8 rounded-full bg-blue-600/30 text-blue-300 font-bold flex items-center justify-center text-xs shrink-0 border border-blue-400/20">
-            <i data-lucide="user" class="w-4 h-4"></i>
+      <div>
+        <div class="px-4 py-2 border-t border-[#EFE8DA] flex items-center justify-between text-[10px] text-[#8A8377]">
+          <div class="flex items-center gap-1.5">
+            <img src="/images/ptut-logo.png" alt="PTUT" class="h-4 w-4 object-contain rounded-full bg-white border border-[#E4DACB] p-0.5">
+            <span>PTUT Capstone Edition</span>
           </div>
-          <div class="overflow-hidden">
-            <div id="userDisplayName" class="text-xs font-bold text-white truncate">Marcus Vance</div>
-            <div class="text-[10px] text-slate-400">Authenticated</div>
-          </div>
+          <span class="text-[#A39B8D] font-mono">2026</span>
         </div>
-        <button id="logoutBtn" title="Log Out" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-        </button>
+        <div class="p-4 border-t border-[#EFE8DA] flex items-center justify-between">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <div class="w-8 h-8 rounded-full bg-[#FBEBEA] text-[#D8262C] font-bold flex items-center justify-center text-xs shrink-0 border border-[#F3CFCD]">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </div>
+            <div class="overflow-hidden">
+              <div id="userDisplayName" class="text-xs font-bold text-[#14212E] truncate">Marcus Vance</div>
+              <div class="text-[10px] text-[#8A8377]">Authenticated</div>
+            </div>
+          </div>
+          <button id="logoutBtn" title="Log Out" class="p-2 text-[#8A8377] hover:text-[#D8262C] hover:bg-[#FBEBEA] rounded-lg transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
     </aside>
 
     <!-- Main Content Workstation Area -->
     <main class="flex-1 overflow-y-auto p-8 max-w-7xl mx-auto w-full">
 
-      <!-- ===================================================================== -->
-      <!-- TAB 1: TELEMETRY OVERVIEW                                             -->
-      <!-- ===================================================================== -->
-      <div id="panel-overview" class="view-panel space-y-6">
-        <!-- Header -->
-        <div class="flex flex-wrap items-center justify-between gap-4">
+      <!-- SUPERADMIN GLOBAL BUSINESS SCOPE SELECTOR -->
+      <div id="adminTenantSelectorBar" class="hidden mb-6 p-4 bg-white rounded-2xl border border-[#F3CFCD] shadow-sm text-[#14212E] flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#D8262C] text-white flex items-center justify-center font-black shadow-md shadow-red-500/20">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
           <div>
-            <h2 class="text-2xl font-black tracking-tight text-slate-900 font-heading">Reputation Telemetry & Intelligence</h2>
-            <p class="text-xs text-slate-500 mt-1">Real-time tracking of review requests, Google Maps 5★ conversions, and Net Promoter Score (NPS).</p>
+            <div class="text-[10px] uppercase tracking-wider text-[#B91E23] font-black font-heading">SuperAdmin global platform scope</div>
+            <div class="text-sm font-extrabold text-[#14212E]">Viewing: <span id="adminActiveTenantName" class="text-[#D8262C]">All businesses (global aggregate)</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <label class="text-xs font-bold text-[#5C6B77]">Filter by business:</label>
+          <select id="adminGlobalTenantSelect" class="bg-[#FFFDF9] text-[#14212E] border border-[#E4DACB] rounded-xl px-3.5 py-2 text-xs font-bold focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+            <option value="">🌐 All businesses (platform global)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: TELEMETRY OVERVIEW                                           -->
+      <!-- =================================================================== -->
+      <div id="panel-overview" class="view-panel space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E4DACB] shadow-sm">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#FBEBEA] text-[#B91E23]">Live telemetry</span>
+              <h2 class="text-2xl font-heading tracking-tight text-[#14212E]">Reputation intelligence &amp; Google Maps boost</h2>
+            </div>
+            <p class="text-xs text-[#5C6B77] font-medium">Real-time tracking of review requests, Google 5★ conversions and Net Promoter Score.</p>
           </div>
           <div class="flex items-center gap-3">
-            <button onclick="switchTab('customers')" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-700/20 transition flex items-center gap-2">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i> Dispatch Review Invite
+            <button onclick="switchTab('customers')" class="px-4 py-2.5 btn-rocket-primary rounded-xl text-xs font-extrabold shadow-md transition flex items-center gap-2">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> Dispatch review invite
             </button>
           </div>
         </div>
 
-        <!-- KPI Metric Cards Grid -->
+        <!-- KPI Metric Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <!-- Total Dispatched -->
-          <div class="theme-card theme-card-blue p-5">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Invites Sent</span>
-              <i data-lucide="send" class="w-4 h-4 text-blue-600"></i>
+          <div class="theme-card theme-card-navy p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#8A8377]">Invites sent</span>
+              <i data-lucide="send" class="w-4 h-4 text-[#0E2A47]"></i>
             </div>
-            <div id="statTotalRequests" class="text-3xl font-black text-slate-900 font-heading">0</div>
-            <div class="text-[11px] text-slate-500 mt-1 font-medium">
-              Open Rate: <span id="statOpenRate" class="font-bold text-blue-700">0%</span>
+            <div id="statTotalRequests" class="text-3xl font-heading font-black text-[#14212E]">0</div>
+            <div class="text-[11px] text-[#8A8377] mt-1 font-semibold">
+              Open rate: <span id="statOpenRate" class="font-black text-[#0E2A47]">0%</span>
             </div>
           </div>
 
-          <!-- Google 5-Star Conversions -->
+          <div class="theme-card theme-card-emerald p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#8A8377]">Google 5★ boosted</span>
+              <i data-lucide="star" class="w-4 h-4 text-[#1F6F5C]"></i>
+            </div>
+            <div id="statGoogleRedirects" class="text-3xl font-heading font-black text-[#1F6F5C]">0</div>
+            <div class="text-[11px] text-[#8A8377] mt-1 font-semibold">
+              Conversion: <span id="statConversionRate" class="font-black text-[#1F6F5C]">0%</span>
+            </div>
+          </div>
+
+          <div class="theme-card theme-card-red p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#8A8377]">Shielded friction</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#D8262C]"></i>
+            </div>
+            <div id="statDeflected" class="text-3xl font-heading font-black text-[#D8262C]">0</div>
+            <div class="text-[11px] text-[#8A8377] mt-1 font-bold">1–3★ intercepted privately</div>
+          </div>
+
           <div class="theme-card theme-card-gold p-5">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Google 5★ Boosted</span>
-              <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#8A8377]">Average rating</span>
+              <i data-lucide="award" class="w-4 h-4 text-[#B47A20]"></i>
             </div>
-            <div id="statGoogleRedirects" class="text-3xl font-black text-emerald-600 font-heading">0</div>
-            <div class="text-[11px] text-slate-500 mt-1 font-medium">
-              Conversion: <span id="statConversionRate" class="font-bold text-emerald-700">0%</span>
-            </div>
-          </div>
-
-          <!-- Shielded Negative Interceptions -->
-          <div class="theme-card p-5 border-t-2 border-t-rose-500">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Shielded Friction</span>
-              <i data-lucide="shield-check" class="w-4 h-4 text-rose-500"></i>
-            </div>
-            <div id="statDeflected" class="text-3xl font-black text-rose-600 font-heading">0</div>
-            <div class="text-[11px] text-slate-500 mt-1 font-medium">1-3★ Intercepted Privately</div>
-          </div>
-
-          <!-- Average Star Rating -->
-          <div class="theme-card p-5 border-t-2 border-t-amber-500">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Average Rating</span>
-              <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
-            </div>
-            <div id="statAvgRating" class="text-3xl font-black text-slate-900 font-heading">5.0 / 5.0</div>
-            <div class="text-[11px] text-amber-600 mt-1 font-bold">⭐⭐⭐⭐⭐ Excellent</div>
+            <div id="statAvgRating" class="text-3xl font-heading font-black text-[#14212E]">5.0 / 5.0</div>
+            <div class="text-[11px] text-[#B47A20] mt-1 font-bold">⭐⭐⭐⭐⭐ Excellent</div>
           </div>
         </div>
 
-        <!-- Telemetry Graphs & NPS Section -->
+        <!-- Telemetry Graphs & NPS -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Rating Breakdown Bar Chart -->
           <div class="lg:col-span-2 theme-card p-6">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-sm font-extrabold text-slate-900 font-heading">Customer Rating Distribution</h3>
-                <p class="text-xs text-slate-400">Total volume of customer feedback across 1 to 5 star ratings</p>
+                <h3 class="text-sm font-extrabold text-[#14212E] font-heading">Customer rating distribution</h3>
+                <p class="text-xs text-[#8A8377] font-medium">Total volume of customer feedback across 1 to 5 stars</p>
               </div>
-              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
-                Live Telemetry
+              <span class="text-xs font-bold text-[#3A4A58] bg-[#F7F2E8] px-3 py-1 rounded-full border border-[#E4DACB]">
+                Live data
               </span>
             </div>
             <div class="h-64">
@@ -338,30 +1086,27 @@
             </div>
           </div>
 
-          <!-- NPS & Sentiment Donut Column -->
           <div class="space-y-6">
-            <!-- NPS Card -->
-            <div class="bg-gradient-to-br from-blue-900 to-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden border border-blue-800">
+            <div class="bg-gradient-to-br from-[#14212E] to-[#0B1620] text-[#F7F3EA] rounded-2xl p-6 shadow-xl relative overflow-hidden border border-[#14212E]">
               <div class="relative z-10">
-                <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400">Net Promoter Score</span>
+                <span class="text-[10px] uppercase tracking-wider font-extrabold text-[#F0A3A6]">Net Promoter Score</span>
                 <div class="flex items-baseline gap-2 mt-2">
-                  <span id="statNpsScore" class="text-4xl font-black font-heading text-white">+0</span>
-                  <span class="text-xs text-blue-200 font-medium">World Class Score</span>
+                  <span id="statNpsScore" class="text-4xl font-heading font-black text-white">+0</span>
+                  <span class="text-[11px] text-[#C9BBA3] font-semibold">World-class score</span>
                 </div>
-                <div id="statNpsBreakdown" class="text-xs text-blue-200 mt-2 font-medium">
-                  0% Promoters · 0% Detractors
+                <div id="statNpsBreakdown" class="text-xs text-[#C9BBA3] mt-2 font-medium">
+                  0% promoters · 0% detractors
                 </div>
-                <div class="mt-4 pt-3 border-t border-blue-800/80 flex items-center justify-between text-xs">
-                  <span class="text-blue-200">Google SEO Rank Boost:</span>
-                  <span id="statSeoBoost" class="font-extrabold text-amber-400 font-heading">+0 pts</span>
+                <div class="mt-4 pt-3 border-t border-[#2A3A48] flex items-center justify-between text-xs">
+                  <span class="text-[#C9BBA3]">Google SEO rank boost:</span>
+                  <span id="statSeoBoost" class="font-extrabold text-[#F0A3A6] font-heading">+0 pts</span>
                 </div>
               </div>
             </div>
 
-            <!-- Sentiment Donut -->
             <div class="theme-card p-5">
-              <h3 class="text-xs font-extrabold text-slate-900 mb-1 font-heading">Funnel Routing Split</h3>
-              <p class="text-[11px] text-slate-400 mb-3">Google Boosted vs Private Intercepts</p>
+              <h3 class="text-xs font-extrabold text-[#14212E] mb-1 font-heading">Funnel routing split</h3>
+              <p class="text-[11px] text-[#8A8377] mb-3 font-medium">Google boosted vs private intercepts</p>
               <div class="h-44">
                 <canvas id="sentimentChart"></canvas>
               </div>
@@ -369,43 +1114,41 @@
           </div>
         </div>
 
-        <!-- Recent Activity Feed -->
         <div class="theme-card p-6">
-          <h3 class="text-sm font-extrabold text-slate-900 mb-1 font-heading">Real-Time Telemetry Event Stream</h3>
-          <p class="text-xs text-slate-500 mb-4">Live events streamed from review invites, customer clicks, and submissions</p>
-          <div id="recentActivityList" class="divide-y divide-slate-100"></div>
+          <h3 class="text-sm font-extrabold text-[#14212E] mb-1 font-heading">Real-time telemetry event stream</h3>
+          <p class="text-xs text-[#8A8377] mb-4 font-medium">Live events from review invites, customer clicks and submissions</p>
+          <div id="recentActivityList" class="divide-y divide-[#EFE8DA]"></div>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 2: CUSTOMER CRM & INVITES                                         -->
-      <!-- ===================================================================== -->
+      <!-- =================================================================== -->
+      <!-- TAB 2: CUSTOMER CRM & INVITES                                       -->
+      <!-- =================================================================== -->
       <div id="panel-customers" class="view-panel hidden space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E4DACB] shadow-sm">
           <div>
-            <h2 class="text-2xl font-black tracking-tight text-slate-900 font-heading">Customer CRM & Review Invites</h2>
-            <p class="text-xs text-slate-500 mt-1">Dispatch targeted SMS, Email, or WhatsApp review invitations post-service.</p>
+            <h2 class="text-2xl font-heading tracking-tight text-[#14212E]">Customer CRM &amp; review invites</h2>
+            <p class="text-xs text-[#5C6B77] font-medium mt-1">Dispatch targeted SMS, email or WhatsApp invitations after service.</p>
           </div>
           <div class="flex items-center gap-3">
-            <button id="openBatchModalBtn" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-200">
-              <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Batch CSV Import
+            <button id="openBatchModalBtn" class="px-4 py-2.5 bg-[#F7F2E8] hover:bg-[#F1EADB] text-[#3A4A58] rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-[#E4DACB]">
+              <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Batch CSV import
             </button>
-            <button id="openAddCustomerModalBtn" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-700/20 transition flex items-center gap-1.5">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Add & Invite Customer
+            <button id="openAddCustomerModalBtn" class="px-4 py-2.5 btn-rocket-primary rounded-xl text-xs font-extrabold shadow-md transition flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Add &amp; invite customer
             </button>
           </div>
         </div>
 
-        <!-- Search & Filter Controls -->
         <div class="theme-card p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="relative flex-1 min-w-[260px]">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-            <input type="text" id="customerSearchInput" placeholder="Search by customer name, phone, service rendered..." class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <i data-lucide="search" class="w-4 h-4 text-[#A39B8D] absolute left-3.5 top-3"></i>
+            <input type="text" id="customerSearchInput" placeholder="Search by name, phone, service..." class="w-full pl-10 pr-4 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-500 font-bold">Status:</span>
-            <select id="customerStatusFilter" class="border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-600">
-              <option value="">All Statuses</option>
+            <span class="text-xs text-[#5C6B77] font-bold">Status:</span>
+            <select id="customerStatusFilter" class="border border-[#E4DACB] rounded-xl px-3 py-2 text-xs bg-[#FFFDF9] text-[#14212E] font-medium focus:outline-none focus:border-[#D8262C]">
+              <option value="">All statuses</option>
               <option value="SENT">Sent</option>
               <option value="OPENED">Opened</option>
               <option value="COMPLETED">Completed</option>
@@ -413,38 +1156,38 @@
           </div>
         </div>
 
-        <!-- Customer Data Table -->
         <div class="theme-card overflow-hidden">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-extrabold font-heading">
-                <th class="py-3.5 px-4">Customer Name</th>
+              <tr class="bg-[#F7F2E8] border-b border-[#E4DACB] text-[11px] uppercase tracking-wider text-[#5C6B77] font-black font-heading">
+                <th class="py-3.5 px-4">Customer name</th>
+                <th class="py-3.5 px-4">Business tenant</th>
                 <th class="py-3.5 px-4">Contact</th>
-                <th class="py-3.5 px-4">Service Rendered</th>
-                <th class="py-3.5 px-4">Funnel Status</th>
-                <th class="py-3.5 px-4">Customer Link</th>
+                <th class="py-3.5 px-4">Service rendered</th>
+                <th class="py-3.5 px-4">Funnel status</th>
+                <th class="py-3.5 px-4">Customer link</th>
                 <th class="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="customerTableBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="customerTableBody" class="divide-y divide-[#EFE8DA]"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 3: REVIEWS & SHIELD RESOLUTION CENTER                             -->
-      <!-- ===================================================================== -->
+      <!-- =================================================================== -->
+      <!-- TAB 3: REVIEWS & SHIELD RESOLUTION CENTER                           -->
+      <!-- =================================================================== -->
       <div id="panel-reviews" class="view-panel hidden space-y-6">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E4DACB] shadow-sm">
           <div>
-            <h2 class="text-2xl font-black tracking-tight text-slate-900 font-heading">Review & Shield Resolution Center</h2>
-            <p class="text-xs text-slate-500 mt-1">Review customer outcomes and resolve unhappy customer tickets before they hit Google Maps.</p>
+            <h2 class="text-2xl font-heading tracking-tight text-[#14212E]">Review &amp; shield resolution center</h2>
+            <p class="text-xs text-[#5C6B77] font-medium mt-1">Review outcomes and resolve unhappy customer tickets before they hit Google Maps.</p>
           </div>
           <div class="flex items-center gap-2">
-            <select id="reviewSentimentFilter" class="border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white font-bold">
-              <option value="">All Feedbacks</option>
-              <option value="POSITIVE">Positive (Google Boosted)</option>
-              <option value="NEGATIVE">Friction (Shielded Intercepts)</option>
+            <select id="reviewSentimentFilter" class="border border-[#E4DACB] rounded-xl px-3.5 py-2 text-xs bg-[#FFFDF9] font-bold text-[#14212E] focus:outline-none focus:border-[#D8262C]">
+              <option value="">All feedback</option>
+              <option value="POSITIVE">Positive (Google boosted)</option>
+              <option value="NEGATIVE">Friction (shielded intercepts)</option>
             </select>
           </div>
         </div>
@@ -452,136 +1195,184 @@
         <div id="reviewsContainer" class="space-y-4"></div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 4: BUSINESS SETTINGS & QR STANDEE                                 -->
-      <!-- ===================================================================== -->
+      <!-- =================================================================== -->
+      <!-- TAB 4: BUSINESS SETTINGS & QR STANDEE                               -->
+      <!-- =================================================================== -->
       <div id="panel-settings" class="view-panel hidden space-y-6">
-        <div>
-          <h2 class="text-2xl font-black tracking-tight text-slate-900 font-heading">Business Configuration & Counter QR Stand</h2>
-          <p class="text-xs text-slate-500 mt-1">Customize routing thresholds, Google Place ID, message templates, and print physical QR counter standees.</p>
+        <div class="bg-white p-6 rounded-2xl border border-[#E4DACB] shadow-sm">
+          <h2 class="text-2xl font-heading tracking-tight text-[#14212E]">Business configuration &amp; counter stand</h2>
+          <p class="text-xs text-[#5C6B77] font-medium mt-1">Customize routing thresholds, Google Place ID, message templates and print physical QR standees.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Settings Form -->
           <div class="theme-card p-6">
-            <h3 class="text-sm font-extrabold text-slate-900 mb-4 flex items-center gap-2 font-heading">
-              <i data-lucide="sliders" class="w-4 h-4 text-blue-700"></i> Funnel Routing Rules
+            <div id="settingsTenantSelectWrap" class="hidden mb-4 p-3 bg-[#F7F2E8] border border-[#E4DACB] rounded-xl">
+              <label class="block text-xs font-bold text-[#14212E] mb-1">Editing settings for tenant:</label>
+              <select id="settingsTenantSelect" class="w-full bg-white border border-[#E4DACB] rounded-lg px-3 py-1.5 text-xs font-bold text-[#14212E]">
+              </select>
+            </div>
+
+            <h3 class="text-sm font-extrabold text-[#14212E] mb-4 flex items-center gap-2 font-heading">
+              <i data-lucide="sliders" class="w-4 h-4 text-[#D8262C]"></i> Funnel routing rules
             </h3>
             <form id="settingsForm" class="space-y-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Business Name</label>
-                <input type="text" id="settingBizName" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+                <label class="block text-xs font-bold text-[#14212E] mb-1">Business name</label>
+                <input type="text" id="settingBizName" class="w-full px-3.5 py-2 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
-                <input type="text" id="settingCategory" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+                <label class="block text-xs font-bold text-[#14212E] mb-1">Category</label>
+                <input type="text" id="settingCategory" class="w-full px-3.5 py-2 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
-                <input type="text" id="settingPhone" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+                <label class="block text-xs font-bold text-[#14212E] mb-1">Phone number</label>
+                <input type="text" id="settingPhone" class="w-full px-3.5 py-2 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Google Maps Place ID</label>
-                <input type="text" id="settingPlaceId" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-mono">
-                <div class="text-[11px] text-slate-400 mt-1">
-                  Direct Review URL: <a id="googleReviewLinkPreview" target="_blank" class="text-blue-700 underline font-mono truncate block"></a>
+                <label class="block text-xs font-bold text-[#14212E] mb-1">Google Maps Place ID</label>
+                <input type="text" id="settingPlaceId" placeholder="ChIJN1t_tDeuEmsRUsoyG83frY4" class="w-full px-3.5 py-2 border border-[#E4DACB] rounded-xl text-xs font-mono bg-[#FFFDF9] text-[#14212E] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+                <div class="text-[11px] text-[#8A8377] mt-1">
+                  Direct Google URL: <a id="googleReviewLinkPreview" target="_blank" rel="noopener noreferrer" class="text-[#B91E23] underline font-mono truncate block"></a>
                 </div>
+                <p id="googleReviewConfigWarning" class="hidden text-[11px] text-[#B91E23] font-semibold mt-1">
+                  No valid Place ID or review link saved yet. Customers will be sent to a Google Maps search instead of the review form.
+                </p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#14212E] mb-1">Official Google review link (recommended)</label>
+                <input type="url" id="settingGoogleReviewUrl" placeholder="https://g.page/r/.../review" class="w-full px-3.5 py-2 border border-[#E4DACB] rounded-xl text-xs font-mono bg-[#FFFDF9] text-[#14212E] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+                <p class="text-[11px] text-[#8A8377] mt-1">Paste the "Ask for reviews" link from your Google Business Profile. When set, it overrides the Place ID.</p>
               </div>
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="text-xs font-bold text-slate-700">Google Review Boost Threshold</label>
-                  <span id="thresholdDisplayVal" class="text-xs font-black text-blue-700 font-heading">4 Stars</span>
+                  <label class="text-xs font-bold text-[#14212E]">Google review boost threshold</label>
+                  <span id="thresholdDisplayVal" class="text-xs font-black text-[#D8262C] font-heading">4 Stars</span>
                 </div>
-                <input type="range" id="settingThreshold" min="1" max="5" step="1" value="4" oninput="document.getElementById('thresholdDisplayVal').textContent = this.value + ' Stars'" class="w-full accent-blue-700">
-                <p class="text-[11px] text-slate-500 mt-1">Ratings equal or above this number are redirected to Google Maps with Gemini AI review drafts. Lower ratings are intercepted into the private internal resolution queue.</p>
+                <input type="range" id="settingThreshold" min="1" max="5" step="1" value="4" oninput="document.getElementById('thresholdDisplayVal').textContent = this.value + ' Stars'" class="w-full accent-[#D8262C]">
+                <p class="text-[11px] text-[#8A8377] mt-1">Ratings at or above this number go to Google Maps with Gemini drafts. Lower ratings become private resolution tickets.</p>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">SMS Invite Template</label>
-                <textarea id="settingSmsTemplate" rows="3" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs"></textarea>
-                <div class="flex flex-wrap gap-1.5 mt-1.5 text-[10px] text-slate-500">
+                <label class="block text-xs font-bold text-[#14212E] mb-1">SMS invite template</label>
+                <textarea id="settingSmsTemplate" rows="3" class="w-full px-3.5 py-2 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]"></textarea>
+                <div class="flex flex-wrap gap-1.5 mt-1.5 text-[10px] text-[#8A8377]">
                   <span>Available tags:</span>
-                  <span class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">{{customer_name}}</span>
-                  <span class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">{{business_name}}</span>
-                  <span class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">{{service}}</span>
-                  <span class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">{{review_link}}</span>
+                  <span class="bg-[#F7F2E8] px-1.5 py-0.5 rounded font-mono text-[#3A4A58] font-bold">{{customer_name}}</span>
+                  <span class="bg-[#F7F2E8] px-1.5 py-0.5 rounded font-mono text-[#3A4A58] font-bold">{{business_name}}</span>
+                  <span class="bg-[#F7F2E8] px-1.5 py-0.5 rounded font-mono text-[#3A4A58] font-bold">{{service}}</span>
+                  <span class="bg-[#F7F2E8] px-1.5 py-0.5 rounded font-mono text-[#3A4A58] font-bold">{{review_link}}</span>
                 </div>
               </div>
-              <button type="submit" class="w-full py-3 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-xl text-xs shadow-md transition">
-                Save Funnel Settings
+              <button type="submit" class="w-full py-3 btn-rocket-primary font-extrabold rounded-xl text-xs shadow-md transition">
+                Save funnel settings
               </button>
             </form>
           </div>
 
-          <!-- Printable Luxury QR Standee Card -->
           <div class="space-y-4">
-            <div id="printStandeeArea" class="bg-white border-4 border-slate-900 rounded-3xl p-8 shadow-xl text-center relative overflow-hidden">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-extrabold mb-4 font-heading">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Review Us on Google!
+            <div id="printStandeeArea" class="bg-white border-4 border-[#14212E] rounded-3xl p-8 shadow-xl text-center relative overflow-hidden">
+              <div class="flex items-center justify-center gap-2 mb-3">
+                <img src="/images/reviewrocket-logo.png" alt="ReviewRocket" class="h-12 w-auto object-contain">
               </div>
-              <h3 id="standeeBizName" class="text-2xl font-black text-slate-900 mb-1 font-heading">Apex Auto Repair</h3>
-              <p class="text-xs text-slate-500 mb-6 font-medium">Scan with your smartphone camera to rate your visit in 30 seconds</p>
 
-              <div class="inline-block p-4 bg-white border-2 border-slate-200 rounded-2xl shadow-inner mb-4">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBEBEA] text-[#B91E23] border border-[#F3CFCD] text-[11px] font-black mb-3 font-heading uppercase tracking-wider">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#D8262C]"></i> Official Google review portal
+              </div>
+              <h3 id="standeeBizName" class="text-2xl font-heading font-black text-[#14212E] mb-1">Apex Auto Repair</h3>
+              <p class="text-xs text-[#5C6B77] mb-5 font-semibold">Scan with your smartphone camera to rate your visit in 30 seconds</p>
+
+              <div class="inline-block p-4 bg-white border-2 border-[#E4DACB] rounded-2xl shadow-inner mb-4">
                 <img id="standeeQrImg" src="" alt="Google Review QR Code" class="w-48 h-48 mx-auto">
               </div>
 
-              <div class="flex justify-center items-center gap-1 text-amber-400 text-xl mb-2 font-black">
+              <div class="flex justify-center items-center gap-1 text-[#B47A20] text-2xl mb-2 font-black">
                 ★★★★★
               </div>
-              <p class="text-[11px] text-slate-400 font-mono truncate" id="standeeLinkText"></p>
+              <p class="text-[11px] text-[#8A8377] font-mono truncate" id="standeeLinkText"></p>
+
+              <div class="pt-3 mt-3 border-t border-[#EFE8DA] flex items-center justify-center gap-2 text-[10px] text-[#8A8377] font-semibold">
+                <span>Verified &amp; protected by</span>
+                <span class="font-extrabold text-[#14212E]">ReviewRocket</span>
+                <span class="text-[#D8262C] font-extrabold">REPUTATION BOOSTER</span>
+              </div>
             </div>
 
-            <button id="printStandeeBtn" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2">
-              <i data-lucide="printer" class="w-4 h-4"></i> Print Counter Standee Card
+            <button id="printStandeeBtn" class="w-full py-3.5 btn-navy-secondary rounded-xl text-xs flex items-center justify-center gap-2">
+              <i data-lucide="printer" class="w-4 h-4"></i> Print counter standee card
             </button>
           </div>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 5: SUPERADMIN PLATFORM GOVERNANCE VIEW                            -->
-      <!-- ===================================================================== -->
+      <!-- =================================================================== -->
+      <!-- TAB 5: SUPERADMIN PLATFORM GOVERNANCE VIEW                          -->
+      <!-- =================================================================== -->
       <div id="panel-admin" class="view-panel hidden space-y-6">
-        <div>
-          <h2 class="text-2xl font-black tracking-tight text-slate-900 font-heading">ReviewRocket Platform Governance</h2>
-          <p class="text-xs text-slate-500 mt-1">Multi-tenant management workstation for platform super-administrators.</p>
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E4DACB] shadow-sm">
+          <div>
+            <h2 class="text-2xl font-heading tracking-tight text-[#14212E]">Platform SuperAdmin governance</h2>
+            <p class="text-xs text-[#5C6B77] font-medium mt-1">Global oversight across all businesses, tenants, review funnels and accounts.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#D8262C] text-white font-black text-xs font-heading shadow-md shadow-red-600/20">
+            SUPERADMIN PRIVILEGES
+          </span>
         </div>
 
-        <!-- Platform Metric Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div class="theme-card p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase">Registered Businesses</div>
-            <div id="adminTotalBiz" class="text-3xl font-black text-slate-900 mt-1 font-heading">0</div>
+            <div class="text-[10.5px] font-extrabold text-[#8A8377] uppercase">Registered businesses</div>
+            <div id="adminTotalBiz" class="text-3xl font-heading font-black text-[#14212E] mt-1">0</div>
           </div>
           <div class="theme-card p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase">User Accounts</div>
-            <div id="adminTotalUsers" class="text-3xl font-black text-slate-900 mt-1 font-heading">0</div>
+            <div class="text-[10.5px] font-extrabold text-[#8A8377] uppercase">User accounts</div>
+            <div id="adminTotalUsers" class="text-3xl font-heading font-black text-[#14212E] mt-1">0</div>
           </div>
           <div class="theme-card p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase">Customers Tracked</div>
-            <div id="adminTotalCust" class="text-3xl font-black text-slate-900 mt-1 font-heading">0</div>
+            <div class="text-[10.5px] font-extrabold text-[#8A8377] uppercase">Customers tracked</div>
+            <div id="adminTotalCust" class="text-3xl font-heading font-black text-[#14212E] mt-1">0</div>
           </div>
           <div class="theme-card p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase">Total Submissions</div>
-            <div id="adminTotalReviews" class="text-3xl font-black text-slate-900 mt-1 font-heading">0</div>
+            <div class="text-[10.5px] font-extrabold text-[#8A8377] uppercase">Total submissions</div>
+            <div id="adminTotalReviews" class="text-3xl font-heading font-black text-[#14212E] mt-1">0</div>
           </div>
         </div>
 
-        <!-- Businesses Table -->
         <div class="theme-card overflow-hidden">
-          <div class="p-4 border-b border-slate-100 font-extrabold text-xs text-slate-800 font-heading">Platform Tenants</div>
+          <div class="p-4 border-b border-[#E4DACB] flex items-center justify-between bg-[#FBF7EF]">
+            <span class="font-extrabold text-sm text-[#14212E] font-heading">Platform business tenants</span>
+            <span class="text-xs text-[#8A8377] font-medium">All registered tenant records</span>
+          </div>
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-extrabold font-heading">
-                <th class="py-3 px-4">Business Name</th>
-                <th class="py-3 px-4">Category</th>
-                <th class="py-3 px-4">Slug</th>
-                <th class="py-3 px-4">Customers</th>
-                <th class="py-3 px-4">Reviews</th>
-                <th class="py-3 px-4">Landing Funnel</th>
+              <tr class="bg-[#F7F2E8] border-b border-[#E4DACB] text-[11px] uppercase tracking-wider text-[#5C6B77] font-black font-heading">
+                <th class="py-3.5 px-4">Business name</th>
+                <th class="py-3.5 px-4">Category</th>
+                <th class="py-3.5 px-4">Slug identifier</th>
+                <th class="py-3.5 px-4">Customers</th>
+                <th class="py-3.5 px-4">Reviews</th>
+                <th class="py-3.5 px-4">Average rating</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="adminBizTableBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="adminBizTableBody" class="divide-y divide-[#EFE8DA]"></tbody>
+          </table>
+        </div>
+
+        <div class="theme-card overflow-hidden">
+          <div class="p-4 border-b border-[#E4DACB] flex items-center justify-between bg-[#FBF7EF]">
+            <span class="font-extrabold text-sm text-[#14212E] font-heading">Platform user accounts</span>
+            <span class="text-xs text-[#8A8377] font-medium">RBAC: owners, staff, administrators</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F7F2E8] border-b border-[#E4DACB] text-[11px] uppercase tracking-wider text-[#5C6B77] font-black font-heading">
+                <th class="py-3.5 px-4">Name</th>
+                <th class="py-3.5 px-4">Email</th>
+                <th class="py-3.5 px-4">Assigned role</th>
+                <th class="py-3.5 px-4">Linked business</th>
+                <th class="py-3.5 px-4 text-right">Member since</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody" class="divide-y divide-[#EFE8DA]"></tbody>
           </table>
         </div>
       </div>
@@ -589,91 +1380,99 @@
     </main>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- MODAL 1: ADD SINGLE CUSTOMER & INVITE                                     -->
-  <!-- ========================================================================= -->
-  <div id="addCustomerModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-black text-slate-900 font-heading">Add Customer & Dispatch Invite</h3>
-        <button id="closeAddCustomerModalBtn" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+  <!-- ======================================================================= -->
+  <!-- MODALS                                                                   -->
+  <!-- ======================================================================= -->
+
+  <!-- Add & Invite Customer Modal -->
+  <div id="addCustomerModal" class="hidden fixed inset-0 z-50 bg-[#14212E]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#E4DACB] shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#EFE8DA]">
+        <div>
+          <h3 class="font-heading text-xl text-[#14212E]">Add &amp; invite customer</h3>
+          <p class="text-[11px] text-[#8A8377] mt-0.5">Send a review invite right after service.</p>
+        </div>
+        <button type="button" id="closeAddCustomerModalBtn" class="p-2 rounded-lg text-[#8A8377] hover:bg-[#F7F2E8] hover:text-[#14212E] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
-
-      <form id="addCustomerForm" class="space-y-3">
+      <form id="addCustomerForm" class="p-6 space-y-3.5">
+        <div id="addCustomerTenantSelectWrap" class="hidden">
+          <label class="block text-xs font-bold text-[#14212E] mb-1">Business tenant</label>
+          <select id="newCustBusinessSelect" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] font-bold text-[#14212E] focus:outline-none focus:border-[#D8262C]"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#14212E] mb-1">Customer name *</label>
+            <input type="text" id="newCustName" required placeholder="Lucas Vance" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#14212E] mb-1">Phone</label>
+            <input type="text" id="newCustPhone" placeholder="+15551234567" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Customer Full Name *</label>
-          <input type="text" id="newCustName" required placeholder="John Smith" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+          <label class="block text-xs font-bold text-[#14212E] mb-1">Email</label>
+          <input type="email" id="newCustEmail" placeholder="lucas@example.com" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Phone (SMS)</label>
-            <input type="tel" id="newCustPhone" placeholder="+1 (555) 000-0000" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+            <label class="block text-xs font-bold text-[#14212E] mb-1">Service rendered</label>
+            <input type="text" id="newCustService" placeholder="Full synthetic oil change" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
-            <input type="email" id="newCustEmail" placeholder="john@example.com" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+            <label class="block text-xs font-bold text-[#14212E] mb-1">Amount spent ($)</label>
+            <input type="number" id="newCustAmount" step="0.01" min="0" placeholder="120.00" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] text-[#14212E] placeholder-[#A39B8D] focus:outline-none focus:border-[#D8262C] focus:ring-4 focus:ring-[#FBEBEA]">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Service Rendered</label>
-          <input type="text" id="newCustService" placeholder="e.g. Asset Allocation, Brake Replacement" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+          <label class="block text-xs font-bold text-[#14212E] mb-1">Dispatch channel</label>
+          <select id="newCustChannel" class="w-full px-3.5 py-2.5 border border-[#E4DACB] rounded-xl text-xs bg-[#FFFDF9] font-bold text-[#14212E] focus:outline-none focus:border-[#D8262C]">
+            <option value="SMS">SMS</option>
+            <option value="EMAIL">Email</option>
+            <option value="WHATSAPP">WhatsApp</option>
+          </select>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Amount Spent ($)</label>
-            <input type="number" step="0.01" id="newCustAmount" placeholder="150.00" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Invite Channel</label>
-            <select id="newCustChannel" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
-              <option value="SMS">SMS Message</option>
-              <option value="EMAIL">Email</option>
-              <option value="WHATSAPP">WhatsApp</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2">
-          <button type="submit" class="flex-1 py-3 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-xl text-xs shadow-md transition">
-            Dispatch Review Invite
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="document.getElementById('addCustomerModal').classList.add('hidden')" class="px-4 py-2.5 btn-outline-ink rounded-xl text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 btn-rocket-primary rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> Dispatch invite
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- MODAL 2: BATCH CSV CUSTOMER UPLOAD                                        -->
-  <!-- ========================================================================= -->
-  <div id="batchModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-black text-slate-900 font-heading">Batch CSV Appointment Import</h3>
-        <button id="closeBatchModalBtn" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
-      </div>
-
-      <p class="text-xs text-slate-500 mb-4 font-medium leading-relaxed">
-        Upload a CSV containing columns: <span class="font-mono bg-slate-100 px-1 py-0.5 rounded text-slate-800 font-bold">Name, Phone, Email, Service, Amount</span>.
-        ReviewRocket will automatically create customer records and queue personalized review invites!
-      </p>
-
-      <div class="p-3 bg-blue-50 border border-blue-100 rounded-2xl mb-4 text-[11px] text-blue-900 font-medium">
-        💡 A starter CSV file <code class="font-bold">sample_customers.csv</code> is already generated in the project root directory for easy testing!
-      </div>
-
-      <form id="batchUploadForm" class="space-y-4">
-        <div class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center hover:border-blue-600 transition cursor-pointer bg-slate-50/50">
-          <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-blue-600 mb-2"></i>
-          <label class="block text-xs font-bold text-slate-700 cursor-pointer">
-            <span>Select CSV File</span>
-            <input type="file" id="csvFileInput" accept=".csv" required class="hidden">
-          </label>
-          <p id="csvFileNameDisplay" class="text-[11px] text-slate-400 mt-1 font-medium">No file chosen yet</p>
+  <!-- Batch CSV Import Modal -->
+  <div id="batchModal" class="hidden fixed inset-0 z-50 bg-[#14212E]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#E4DACB] shadow-2xl w-full max-w-lg">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#EFE8DA]">
+        <div>
+          <h3 class="font-heading text-xl text-[#14212E]">Batch CSV import</h3>
+          <p class="text-[11px] text-[#8A8377] mt-0.5">Upload an appointment sheet and invite everyone at once.</p>
         </div>
-
-        <button type="submit" class="w-full py-3 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-xl text-xs shadow-md transition">
-          Process Batch & Send Invites
+        <button type="button" id="closeBatchModalBtn" class="p-2 rounded-lg text-[#8A8377] hover:bg-[#F7F2E8] hover:text-[#14212E] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
+      </div>
+      <form id="batchUploadForm" class="p-6 space-y-4">
+        <label for="csvFileInput" class="block cursor-pointer border-2 border-dashed border-[#D3C6B2] hover:border-[#D8262C] bg-[#FBF7EF] rounded-xl p-7 text-center transition">
+          <i data-lucide="file-up" class="w-7 h-7 text-[#D8262C] mx-auto mb-2"></i>
+          <div class="text-xs font-extrabold text-[#14212E]">Choose a CSV file</div>
+          <div id="csvFileNameDisplay" class="text-[11px] text-[#8A8377] mt-1">No file selected</div>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden">
+        </label>
+        <div class="p-3.5 bg-[#F7F2E8] border border-[#E4DACB] rounded-xl">
+          <div class="mono text-[9.5px] tracking-[0.12em] uppercase text-[#8A8377] mb-1.5">Expected columns</div>
+          <div class="text-[11px] font-mono text-[#3A4A58] leading-relaxed">Name, Phone, Email, Service, Amount, Channel</div>
+          <p class="text-[10.5px] text-[#8A8377] mt-1.5">Column names are case-insensitive. Missing channels default to SMS.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2.5">
+          <button type="button" onclick="document.getElementById('batchModal').classList.add('hidden')" class="px-4 py-2.5 btn-outline-ink rounded-xl text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 btn-rocket-primary rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload &amp; dispatch
+          </button>
+        </div>
       </form>
     </div>
   </div>

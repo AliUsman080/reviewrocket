@@ -7,7 +7,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const config = require('../config');
 const { getDb } = require('../db/database');
-const { generateGoogleReviewUrl } = require('../services/sentimentService');
+const { generateGoogleReviewUrl, isValidGooglePlaceId } = require('../services/sentimentService');
 
 function generateToken(user) {
   return jwt.sign(
@@ -37,7 +37,8 @@ function slugify(text) {
  */
 async function signup(req, res, next) {
   try {
-    const { email, password, name, businessName, category, phone, address, googlePlaceId } = req.body;
+    const { email, password, name, businessName, category, phone, address } = req.body;
+    const googlePlaceId = typeof req.body.googlePlaceId === 'string' ? req.body.googlePlaceId.trim() : '';
     const db = getDb();
 
     // Check existing email
@@ -46,6 +47,13 @@ async function signup(req, res, next) {
       return res.status(409).json({
         success: false,
         error: 'An account with this email already exists'
+      });
+    }
+
+    if (googlePlaceId && !isValidGooglePlaceId(googlePlaceId)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid Google Place ID. Paste only the Place ID (e.g. "ChIJN1t_tDeuEmsRUsoyG83frY4"), not the full Maps URL.'
       });
     }
 
@@ -94,7 +102,9 @@ async function signup(req, res, next) {
         email: user.email,
         name: user.name,
         role: user.role,
-        businessId
+        businessId,
+        businessName,
+        businessSlug: slug
       }
     });
   } catch (err) {

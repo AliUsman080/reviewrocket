@@ -1,13 +1,15 @@
 /**
  * ReviewRocket Review Funnel & Feedback Resolution Controller
  * Core Domain Engine: Smart Sentiment Routing, AI Drafts & Interception
+ * Supports Multi-Tenant Isolation & SuperAdmin Global View
  */
 
 const { getDb } = require('../db/database');
 const {
   evaluateSentimentRouting,
   extractFeedbackTags,
-  generateGoogleReviewUrl
+  resolveGoogleReviewUrl,
+  hasConfiguredGoogleReviewUrl
 } = require('../services/sentimentService');
 const {
   generateReviewDrafts,
@@ -44,7 +46,7 @@ function getReviewLandingData(req, res, next) {
       }
 
       business = db.prepare(`
-        SELECT id, name, slug, category, phone, google_place_id, google_review_url, sentiment_threshold
+        SELECT id, name, slug, category, phone, address, google_place_id, google_review_url, sentiment_threshold
         FROM businesses
         WHERE id = ?
       `).get(customer.business_id);
@@ -61,18 +63,17 @@ function getReviewLandingData(req, res, next) {
       db.prepare(`
         INSERT INTO analytics_events (business_id, event_type, metadata)
         VALUES (?, 'LINK_CLICKED', ?)
-      `).run(business.id, JSON.stringify({ customerId: customer.id, token }));
-
+      `).run(customer.business_id, JSON.stringify({ customerId: customer.id, token }));
     } else if (slug) {
       business = db.prepare(`
-        SELECT id, name, slug, category, phone, google_place_id, google_review_url, sentiment_threshold
+        SELECT id, name, slug, category, phone, address, google_place_id, google_review_url, sentiment_threshold
         FROM businesses
         WHERE slug = ?
       `).get(slug);
+    }
 
-      if (!business) {
-        return res.status(404).json({ success: false, error: 'Business not found' });
-      }
+    if (!business) {
+      return res.status(404).json({ success: false, error: 'Target business profile not found' });
     }
 
     res.json({
@@ -80,14 +81,16 @@ function getReviewLandingData(req, res, next) {
       business: {
         id: business.id,
         name: business.name,
+        slug: business.slug,
         category: business.category,
         sentimentThreshold: business.sentiment_threshold || 4,
-        googleReviewUrl: business.google_review_url || generateGoogleReviewUrl(business.google_place_id)
+        googleReviewUrl: resolveGoogleReviewUrl(business),
+        googleReviewConfigured: hasConfiguredGoogleReviewUrl(business)
       },
       customer: customer ? {
         id: customer.id,
         name: customer.name,
-        serviceRendered: customer.service_rendered
+        service_rendered: customer.service_rendered
       } : null
     });
   } catch (err) {
@@ -96,7 +99,7 @@ function getReviewLandingData(req, res, next) {
 }
 
 /**
- * Submit Feedback & Execute Smart Sentiment Routing
+ * Submit Review Feedback (Smart Sentiment Routing & AI Funnel)
  */
 async function submitFeedback(req, res, next) {
   try {
@@ -120,13 +123,13 @@ async function submitFeedback(req, res, next) {
     }
 
     if (!businessId && slug) {
-      const biz = db.prepare('SELECT id, name, category, google_place_id, google_review_url, sentiment_threshold FROM businesses WHERE slug = ?').get(slug);
+      const biz = db.prepare('SELECT id, name, category, address, google_place_id, google_review_url, sentiment_threshold FROM businesses WHERE slug = ?').get(slug);
       if (biz) {
         businessId = biz.id;
         business = biz;
       }
     } else if (businessId) {
-      business = db.prepare('SELECT id, name, category, google_place_id, google_review_url, sentiment_threshold FROM businesses WHERE id = ?').get(businessId);
+      business = db.prepare('SELECT id, name, category, address, google_place_id, google_review_url, sentiment_threshold FROM businesses WHERE id = ?').get(businessId);
     }
 
     if (!business) {
@@ -148,6 +151,7 @@ async function submitFeedback(req, res, next) {
       `);
 
       const initialStatus = routingResult.routedTo === 'INTERNAL_RESOLUTION' ? 'OPEN' : 'RESOLVED';
+
       const result = stmt.run(
         businessId,
         customerId,
@@ -190,7 +194,8 @@ async function submitFeedback(req, res, next) {
 
     // Positive Path: 4 or 5 stars -> AI Review Drafts + Google Maps Review Link
     if (routingResult.routedTo === 'GOOGLE_MAPS') {
-      const reviewUrl = business.google_review_url || generateGoogleReviewUrl(business.google_place_id);
+      const reviewUrl = resolveGoogleReviewUrl(business);
+      const googleReviewConfigured = hasConfiguredGoogleReviewUrl(business);
 
       const aiDrafts = await generateReviewDrafts({
         businessName: business.name,
@@ -207,6 +212,7 @@ async function submitFeedback(req, res, next) {
         isPositive: true,
         message: 'Thank you for your rating! We would love if you shared this on Google.',
         googleReviewUrl: reviewUrl,
+        googleReviewConfigured,
         aiReviewDrafts: aiDrafts
       });
     }
@@ -226,21 +232,30 @@ async function submitFeedback(req, res, next) {
 }
 
 /**
- * List Reviews and Feedback for Merchant Dashboard
+ * List Reviews and Feedback for Merchant Dashboard / Platform SuperAdmin
  */
 function getMerchantReviews(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const { sentiment, routed_to, status, limit = 50, offset = 0 } = req.query;
+    const isAdmin = req.user.role === 'ADMIN';
+    const filterBizId = req.query.business_id ? parseInt(req.query.business_id, 10) : null;
+    const businessId = (isAdmin && !filterBizId) ? null : (filterBizId || req.user.business_id);
+    const { sentiment, routed_to, status, limit = 100, offset = 0 } = req.query;
     const db = getDb();
 
     let query = `
-      SELECT r.*, c.name as customer_name, c.phone as customer_phone, c.email as customer_email, c.service_rendered
+      SELECT r.*, b.name as business_name, b.slug as business_slug,
+             c.name as customer_name, c.phone as customer_phone, c.email as customer_email, c.service_rendered
       FROM reviews_and_feedback r
+      LEFT JOIN businesses b ON r.business_id = b.id
       LEFT JOIN customers c ON r.customer_id = c.id
-      WHERE r.business_id = ?
+      WHERE 1=1
     `;
-    const params = [businessId];
+    const params = [];
+
+    if (businessId) {
+      query += ` AND r.business_id = ?`;
+      params.push(businessId);
+    }
 
     if (sentiment) {
       query += ` AND r.sentiment_label = ?`;
@@ -275,32 +290,43 @@ function getMerchantReviews(req, res, next) {
 }
 
 /**
- * Update Internal Complaint Resolution Status
+ * Update Resolution Status on Customer Complaint Ticket
  */
 function updateResolutionStatus(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const reviewId = req.params.id;
+    const isAdmin = req.user.role === 'ADMIN';
+    const reviewId = parseInt(req.params.id, 10);
     const { resolution_status, internal_notes } = req.body;
     const db = getDb();
 
-    const result = db.prepare(`
-      UPDATE reviews_and_feedback
-      SET resolution_status = COALESCE(?, resolution_status),
-          internal_notes = COALESCE(?, internal_notes)
-      WHERE id = ? AND business_id = ?
-    `).run(resolution_status || null, internal_notes || null, reviewId, businessId);
+    let query = 'UPDATE reviews_and_feedback SET resolution_status = ?';
+    const params = [resolution_status];
 
-    if (result.changes === 0) {
-      return res.status(404).json({ success: false, error: 'Review/feedback entry not found' });
+    if (internal_notes !== undefined) {
+      query += ', internal_notes = ?';
+      params.push(internal_notes);
     }
 
-    const updated = db.prepare('SELECT * FROM reviews_and_feedback WHERE id = ?').get(reviewId);
+    query += ' WHERE id = ?';
+    params.push(reviewId);
+
+    if (!isAdmin) {
+      query += ' AND business_id = ?';
+      params.push(req.user.business_id);
+    }
+
+    const result = db.prepare(query).run(...params);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ success: false, error: 'Review not found or unauthorized' });
+    }
+
+    const updatedReview = db.prepare('SELECT * FROM reviews_and_feedback WHERE id = ?').get(reviewId);
 
     res.json({
       success: true,
-      message: 'Resolution status updated',
-      review: updated
+      message: `Resolution ticket updated to ${resolution_status}`,
+      review: updatedReview
     });
   } catch (err) {
     next(err);
@@ -308,36 +334,43 @@ function updateResolutionStatus(req, res, next) {
 }
 
 /**
- * Generate AI-Assisted Merchant Response Draft
+ * Generate Tailored Gemini AI Response to Customer Review
  */
 async function generateAiReply(req, res, next) {
   try {
-    const businessId = req.user.business_id;
-    const reviewId = req.params.id;
+    const isAdmin = req.user.role === 'ADMIN';
+    const reviewId = parseInt(req.params.id, 10);
     const db = getDb();
 
-    const record = db.prepare(`
+    let query = `
       SELECT r.*, b.name as business_name, c.name as customer_name
       FROM reviews_and_feedback r
       JOIN businesses b ON r.business_id = b.id
       LEFT JOIN customers c ON r.customer_id = c.id
-      WHERE r.id = ? AND r.business_id = ?
-    `).get(reviewId, businessId);
-
-    if (!record) {
-      return res.status(404).json({ success: false, error: 'Review not found' });
+      WHERE r.id = ?
+    `;
+    const params = [reviewId];
+    if (!isAdmin) {
+      query += ' AND r.business_id = ?';
+      params.push(req.user.business_id);
     }
 
-    const reply = await generateMerchantResponse({
-      businessName: record.business_name,
-      rating: record.rating,
-      customerName: record.customer_name,
-      feedbackText: record.customer_feedback_text
+    const review = db.prepare(query).get(...params);
+
+    if (!review) {
+      return res.status(404).json({ success: false, error: 'Review record not found' });
+    }
+
+    const suggestedReply = await generateMerchantResponse({
+      businessName: review.business_name,
+      rating: review.rating,
+      customerName: review.customer_name || 'Valued Customer',
+      feedbackText: review.customer_feedback_text || ''
     });
 
     res.json({
       success: true,
-      suggestedReply: reply
+      suggestedReply
     });
   } catch (err) {
     next(err);
